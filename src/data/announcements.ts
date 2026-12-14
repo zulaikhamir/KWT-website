@@ -34,6 +34,18 @@ export const MAX_VISIBLE_ANNOUNCEMENTS = 4;
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
+    id: "kwt-meetup-jan-2027",
+    dateISO: "2026-12-13",
+    tag: "Event",
+    title: "KWT Meetup — in person in Kashmir",
+    body: "20 January 2027. Kahwa, speakers and real conversations. 50–80 spots.",
+    cta: {
+      label: "Save my spot",
+      href: "/meetup",
+    },
+  },
+
+  {
     id: "resume-review-registration-open",
     dateISO: "2026-08-25",
     tag: "Event",
