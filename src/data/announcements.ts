@@ -1,3 +1,6 @@
+import { isEventPast } from "./events";
+import { MEETUP, MEETUP_LINKS } from "./meetup";
+import { MEMBER_COUNT } from "./stats";
 
 /** Kind of update — drives the pill label and its icon in the banner. */
 export type AnnouncementTag =
@@ -12,6 +15,8 @@ export interface Announcement {
   id: string;
   /** Date the announcement was posted (YYYY-MM-DD), used for ordering. */
   dateISO: string;
+  /** Last day to show a time-sensitive announcement, inclusive. */
+  expiresOn?: string;
   tag: AnnouncementTag;
   /** One line. Truncates in the banner — keep it under ~60 characters. */
   title: string;
@@ -35,45 +40,38 @@ export const MAX_VISIBLE_ANNOUNCEMENTS = 4;
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     id: "kwt-meetup-jan-2027",
-    dateISO: "2026-12-13",
+    dateISO: "2026-12-18",
+    expiresOn: MEETUP.date,
     tag: "Event",
-    title: "KWT Meetup — in person in Kashmir",
-    body: "20 January 2027. Kahwa, speakers and real conversations. 50–80 spots.",
+    title: `${MEETUP.name} in ${MEETUP.region}`,
+    body: `${MEETUP.dateLong}. Join us in person for kahwa, talks and a panel. ${MEETUP.capacity} spots.`,
     cta: {
-      label: "Save my spot",
-      href: "/meetup",
+      label: "Request a spot",
+      href: MEETUP_LINKS.register,
     },
   },
 
   {
-    id: "resume-review-registration-open",
-    dateISO: "2026-08-25",
-    tag: "Event",
-    title: "Resume Review with KWT",
-    body: "Registration is open for our resume review session on 20 September at 6:00 PM IST.",
-    cta: {
-      label: "Register",
-      href: "/events/2026-09-20-resume-review-session",
-    },
-  },
-
-  {
-    id: "professional-communication-workshop-recap",
-    dateISO: "2026-08-23",
-    tag: "Recap",
-    title: "Introduce Yourself, Network & Ask Better",
-    body: "Session materials from our professional communication workshop are now available for members.",
-  },
-
-  {
-    id: "community-milestone-160-members",
-    dateISO: "2026-08-12",
+    id: "community-milestone-dec-2026",
+    dateISO: "2026-12-18",
     tag: "Milestone",
-    title: "160+ members across 6 countries and counting  ",
-    body: "Our community now brings together students, engineers, researchers, and professionals across 6+ countries.",
+    title: `KWT has grown to ${MEMBER_COUNT} members`,
+    body: "Join Kashmiri women across 6+ countries who are learning and working in tech.",
     cta: {
       label: "Get involved",
       href: "/get-involved",
+    },
+  },
+
+  {
+    id: "when-drones-meet-ai-recap",
+    dateISO: "2026-11-28",
+    tag: "Recap",
+    title: "When Drones Meet AI",
+    body: "On 28 November, Rutba Majeed showed us how drone hardware and AI work together.",
+    cta: {
+      label: "View session",
+      href: "/events/2026-11-28-when-drones-meet-ai",
     },
   },
 ];
@@ -84,7 +82,7 @@ export function getLatestAnnouncements(
   limit = MAX_VISIBLE_ANNOUNCEMENTS,
 ): Announcement[] {
   return ANNOUNCEMENTS
-    .filter((item) => item.published !== false)
+    .filter((item) => item.published !== false && (!item.expiresOn || !isEventPast(item.expiresOn)))
     .sort((a, b) => b.dateISO.localeCompare(a.dateISO))
     .slice(0, limit);
 }

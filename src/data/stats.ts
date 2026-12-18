@@ -13,11 +13,13 @@ export interface StatItem {
   icon?: "members" | "sessions" | "countries";
 }
 
+export const MEMBER_COUNT = "175+";
+
 const pastEvents = ALL_EVENTS.filter((event) => isEventPast(event.dateISO));
 const workshops = pastEvents.filter((event) => event.category.includes("Workshop")).length;
 
 export const KWT_STATS: StatItem[] = [
-  { value: "175+", label: "Members",   context: "and growing",           icon: "members"   },
+  { value: MEMBER_COUNT, label: "Members",   context: "and growing",           icon: "members"   },
   {
     value: String(pastEvents.length),
     label: "Events",
