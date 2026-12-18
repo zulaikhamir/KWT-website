@@ -5,6 +5,7 @@ import researchPublicationImage from "@/assets/images/events/research-publicatio
 import aiCareerQaImage from "@/assets/images/events/ai-career-community-qa.webp";
 import professionalNetworkingImage from "@/assets/images/events/professional-communication-networking.webp";
 import resumeReviewImage from "@/assets/images/events/resume-review.webp";
+import dronesAiImage from "@/assets/images/events/when-drones-meet-ai.webp";
 import meetupHeroImage from "@/assets/meetup/hero-dal-winter.webp";
 
 export function isEventPast(dateISO: string): boolean {
@@ -165,6 +166,28 @@ export const ALL_EVENTS: EventCardData[] = [
       },
     ],
     href: "https://tally.so/r/ja81gR",
+  },
+
+  {
+    // Event 06
+    slug: "2026-11-28-when-drones-meet-ai",
+    dateShort: "NOV 28",
+    dateISO: "2026-11-28",
+    category: "Community Session",
+    title: "When Drones Meet AI",
+    description:
+      "How do drones use AI? Rutba Majeed led a beginner-friendly session on how drone hardware and artificial intelligence work together.",
+    format: "Virtual",
+    image: dronesAiImage,
+    aboutLabel: "About this session",
+    people: [
+      {
+        name: "Rutba Majeed",
+        role: "Guest Speaker",
+        linkedin: "https://www.linkedin.com/in/rutba-majeed-0a21a028a/",
+      },
+    ],
+    href: "/events/2026-11-28-when-drones-meet-ai",
   },
 ];
 
