@@ -54,7 +54,7 @@ Event detail pages use dynamic metadata based on the event data:
 ### 5. Open Graph & Twitter Cards
 
 Every page includes:
-- **OG Image:** Uses `/images/og-image.png` by default (KWT branded image)
+- **OG Image:** Uses `/images/og-image.webp` by default (KWT branded image)
 - **OG Type:** "website" for most pages, "article" for event details
 - **Twitter Card:** "summary_large_image" for rich previews
 - **OG Site Name:** "Kashmiri Women in Tech (KWT)"
@@ -111,7 +111,7 @@ export default function MyPage() {
 | `title` | string | Yes | Page title (auto-appends " \| KWT" unless `noTitleSuffix` is true) |
 | `description` | string | Yes | Meta description for search engines and social sharing |
 | `url` | string | No | Canonical URL (should be full absolute URL) |
-| `image` | string | No | OG image URL (defaults to `/images/og-image.png`) |
+| `image` | string | No | OG image URL (defaults to `/images/og-image.webp`) |
 | `type` | "website" \| "article" \| "profile" | No | OG type (defaults to "website") |
 | `article` | object | No | Article-specific metadata (publishedTime, section, tags, etc.) |
 | `twitterCard` | string | No | Twitter card type (defaults to "summary_large_image") |
@@ -192,7 +192,7 @@ Then use any of the above methods on the preview server.
    - Recommended size: 1200x630px
    - Format: PNG or JPG
    - Max size: 8MB
-   - Current image: `/images/og-image.png` (KWT branded)
+   - Current image: `/images/og-image.webp` (KWT branded)
 
 ## Files Changed
 

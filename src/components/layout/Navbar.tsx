@@ -4,7 +4,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useScrolledPastFirstSection } from "@/hooks/useScrolledPastFirstSection";
-import headerLogo from "@/assets/images/header-logo.png";
+import headerLogo from "@/assets/images/header-logo.webp";
 
 const navLinks = [
   { label: "Home",              to: "/" },

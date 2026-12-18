@@ -15,7 +15,7 @@ import networking from "@/assets/meetup/networking.webp";
 import houseboat from "@/assets/meetup/houseboat.webp";
 import fawnLily from "@/assets/meetup/fawn-lily.webp";
 import chinarLeaf from "@/assets/meetup/chinar-leaf.webp";
-// "Get involved": cut-out of pour.jpg (background, and with it the watermark, removed).
+// "Get involved": cut-out of pour.webp (background, and with it the watermark, removed).
 import teaPour from "@/assets/meetup/tea-pour.webp";
 
 export const MEETUP = {

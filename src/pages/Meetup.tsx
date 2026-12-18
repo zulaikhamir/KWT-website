@@ -34,7 +34,7 @@ const EVENT_JSON_LD = {
     name: MEETUP.venue ?? "Venue to be announced",
     address: { "@type": "PostalAddress", addressRegion: "Kashmir", addressCountry: "IN" },
   },
-  image: [siteUrl("/meetup/og.jpg")],
+  image: [siteUrl("/meetup/og.webp")],
   organizer: { "@type": "Organization", name: "Kashmiri Women in Tech", url: siteUrl("/") },
   url: siteUrl(PATH),
 };
@@ -47,7 +47,7 @@ export default function Meetup() {
         noTitleSuffix
         description={DESCRIPTION}
         url={siteUrl(PATH)}
-        image="/meetup/og.jpg"
+        image="/meetup/og.webp"
         keywords="KWT meetup, women in tech Kashmir, Kashmir tech meetup, women in STEM Kashmir"
       />
       <Helmet>

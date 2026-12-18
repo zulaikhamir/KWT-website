@@ -26,8 +26,8 @@ import {
   RIBBON,
   WHO_FOR,
 } from "@/data/meetup";
-import kwtMarkLight from "@/assets/images/footer-logo.png";
-import kwtMarkDark from "@/assets/images/header-logo.png";
+import kwtMarkLight from "@/assets/images/footer-logo.webp";
+import kwtMarkDark from "@/assets/images/header-logo.webp";
 import SnowCanvas from "./SnowCanvas";
 import Ticket from "./Ticket";
 

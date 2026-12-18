@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import footerLogo from "@/assets/images/logo-transparent.png";
+import footerLogo from "@/assets/images/logo-transparent.webp";
 
 const exploreLinks = [
   { label: "Home",           to: "/" },
