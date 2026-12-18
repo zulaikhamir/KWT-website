@@ -5,6 +5,7 @@ import researchPublicationImage from "@/assets/images/events/research-publicatio
 import aiCareerQaImage from "@/assets/images/events/ai-career-community-qa.webp";
 import professionalNetworkingImage from "@/assets/images/events/professional-communication-networking.webp";
 import resumeReviewImage from "@/assets/images/events/resume-review.webp";
+import meetupHeroImage from "@/assets/meetup/hero-dal-winter.webp";
 
 export function isEventPast(dateISO: string): boolean {
   const today = new Date();
@@ -30,6 +31,23 @@ export function findEventBySlug(slug: string): EventCardData | undefined {
  */
 
 export const ALL_EVENTS: EventCardData[] = [
+  {
+    // KWT In-Person Meetup
+    slug: "kwt-meetup-2027",
+    dateShort: "JAN 20",
+    dateISO: "2027-01-20",
+    category: "In-Person Meetup",
+    title: "KWT Meetup — Kashmir",
+    description:
+      "An in-person meetup for women in tech in Kashmir. Kahwa, speakers, a panel, and real conversations. 50–80 spots available.",
+    format: "In-Person",
+    location: "Kashmir",
+    image: meetupHeroImage,
+    imageFit: "cover",
+    aboutLabel: "About the meetup",
+    href: "/meetup",
+  },
+
   {
     // Event 01
     slug: "2026-08-02-kwt-inaugural-welcome-session",
