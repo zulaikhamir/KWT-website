@@ -1,3 +1,5 @@
+import { ALL_EVENTS, isEventPast } from "./events";
+
 /**
  * KWT community statistics — single source of truth.
  * Update these values here; Impact and OurStory both consume this array.
@@ -11,8 +13,18 @@ export interface StatItem {
   icon?: "members" | "sessions" | "countries";
 }
 
+export const MEMBER_COUNT = "175+";
+
+const pastEvents = ALL_EVENTS.filter((event) => isEventPast(event.dateISO));
+const workshops = pastEvents.filter((event) => event.category.includes("Workshop")).length;
+
 export const KWT_STATS: StatItem[] = [
-  { value: "160+", label: "Members",   context: "and growing",           icon: "members"   },
-  { value: "3",    label: "Sessions",  context: "2 events · 1 workshop", icon: "sessions"  },
+  { value: MEMBER_COUNT, label: "Members",   context: "and growing",           icon: "members"   },
+  {
+    value: String(pastEvents.length),
+    label: "Events",
+    context: workshops === 1 ? "including 1 workshop" : `including ${workshops} workshops`,
+    icon: "sessions",
+  },
   { value: "6+",   label: "Countries", context: "across the world",      icon: "countries" },
 ];

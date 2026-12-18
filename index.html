@@ -2,21 +2,52 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Favicon for all browsers and contexts -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
+    <link rel="icon" type="image/webp" sizes="16x16" href="/favicon-16x16.webp" />
+    <link rel="icon" type="image/webp" sizes="32x32" href="/favicon-32x32.webp" />
+    <!-- Apple touch icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.webp" />
+    <!-- Android Chrome icons -->
+    <link rel="icon" type="image/webp" sizes="192x192" href="/android-chrome-192x192.webp" />
+    <link rel="icon" type="image/webp" sizes="512x512" href="/android-chrome-512x512.webp" />
+    <!-- Web App Manifest -->
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:image" content="https://kashmiriwomenintech.org/images/og-image.png" />
+    <!-- Open Graph image -->
+    <meta property="og:image" content="https://kashmiriwomenintech.org/images/og-image.webp" />
+    <!-- Mobile optimization -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F8F7FD" />
+    <!-- Site verification and branding for Google Search -->
+    <meta name="application-name" content="KWT" />
+    <meta name="msapplication-TileColor" content="#F8F7FD" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
     <title>Kashmiri Women in Tech (KWT) — Community for women in technology</title>
     <meta
       name="description"
       content="A community for Kashmiri women in tech to learn, connect, and grow their careers."
     />
+    <!-- Schema.org structured data for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Kashmiri Women in Tech",
+      "alternateName": "KWT",
+      "url": "https://kashmiriwomenintech.org",
+      "logo": "https://kashmiriwomenintech.org/android-chrome-512x512.webp",
+      "description": "A community for Kashmiri women in tech to learn, connect, and grow their careers.",
+      "sameAs": [
+        "https://www.linkedin.com/company/kashmiri-women-in-tech",
+        "https://www.instagram.com/kashmiriwomenintech"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "General Inquiries",
+        "email": "kashmiriwomenintech@gmail.com"
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -14,8 +14,8 @@ import SectionHeading from "@/components/shared/SectionHeading";
 import imgZulaikha  from "@/assets/team/zulaikha-founder.webp";
 import imgUzma      from "@/assets/team/uzma-techlead.webp";
 import imgSaatiya   from "@/assets/team/Saathiya-commex.webp";
-import imgHazika    from "@/assets/team/Hazika-comm-op.webp";
-import imgHadiya    from "@/assets/team/Hadiya-website.webp";
+// import imgHazika    from "@/assets/team/Hazika-comm-op.webp";
+// import imgHadiya    from "@/assets/team/Hadiya-website.webp";
 
 // ─── Team data ────────────────────────────────────────────────────────────────
 interface TeamMember {
@@ -56,33 +56,41 @@ const team: TeamMember[] = [
     image: imgSaatiya,
     linkedinUrl: "https://www.linkedin.com/in/saatiya-shabeer-3b8111295",
   },
-  {
-    name: "Hazika Shafi",
-    role: "Community Operations",
-    bio: [
-      "Supports KWT’s community operations, coordination, documentation, and day-to-day organization.",
-    ],
-    image: imgHazika,
-    linkedinUrl: "https://linkedin.com/in/hazika-shafi-170892321/",
-  },
-  {
-    name: "Tuhoor Fatima",
-    role: "Social Media",
-    bio: [
-      "Leads KWT’s social media presence, content planning, and communication across platforms.",
-    ],
-    // No photo yet — the card renders the ghost avatar.
-    linkedinUrl: "https://www.linkedin.com/in/tahoorfaatima",
-  },
-  {
-    name: "Hadiya Mustaq",
-    role: "Website",
-    bio: [
-      "Contributes to KWT’s website development, content organization, and digital presence.",
-    ],
-    image: imgHadiya,
-    linkedinUrl: "https://linkedin.com/in/hadiya-mushtaq-9379282a2",
-  },
+  // {
+  //   name: "Hazika Shafi",
+  //   role: "Community Operations",
+  //   bio: [
+  //     "Supports KWT’s community operations, coordination, documentation, and day-to-day organization.",
+  //   ],
+  //   image: imgHazika,
+  //   linkedinUrl: "https://linkedin.com/in/hazika-shafi-170892321/",
+  // },
+  // {
+  //   name: "Tuhoor Fatima",
+  //   role: "Social Media",
+  //   bio: [
+  //     "Leads KWT’s social media presence, content planning, and communication across platforms.",
+  //   ],
+  //   // No photo yet — the card renders the ghost avatar.
+  //   linkedinUrl: "https://www.linkedin.com/in/tahoorfaatima",
+  // },
+  // {
+  //   name: "Hadiya Mustaq",
+  //   role: "Website",
+  //   bio: [
+  //     "Contributes to KWT’s website development, content organization, and digital presence.",
+  //   ],
+  //   image: imgHadiya,
+  //   linkedinUrl: "https://linkedin.com/in/hadiya-mushtaq-9379282a2",
+  // },
+  // {
+  //   name: "Sheikh Faiza",
+  //   role: "Partnership and Opportunities",
+  //   bio: [
+  //     "Connects KWT with organizations, communities, and opportunities that support its growth.",
+  //   ],
+  //   linkedinUrl: "https://www.linkedin.com/in/sheikh-faiza-585279296",
+  // }
 ];
 
 // ─── TeamCard ─────────────────────────────────────────────────────────────────
@@ -105,7 +113,7 @@ function TeamCard({ member }: { member: TeamMember }) {
     <li
       className={cn(
         "shrink-0 snap-start",
-        "w-[74%] sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-5rem)/5)]",
+        "w-full sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-5rem)/5)]",
       )}
     >
       <figure
@@ -281,8 +289,8 @@ export default function Team() {
       <ul
         ref={scrollerRef}
         className={cn(
-          "mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto py-2",
-          "overscroll-x-contain",
+          "mx-auto mt-14 flex w-[74%] snap-x snap-mandatory gap-5 overflow-x-auto py-2 sm:w-full",
+          "overscroll-x-contain [&>li:first-child]:ms-auto [&>li:last-child]:me-auto",
           // Arrows carry the affordance, so the scrollbar itself is hidden.
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         )}
@@ -292,7 +300,7 @@ export default function Team() {
         ))}
       </ul>
 
-      <div className="mt-8 flex items-center justify-center gap-3">
+      <div hidden={edges.atStart && edges.atEnd} className="mt-8 flex items-center justify-center gap-3">
         <button
           type="button"
           onClick={() => page(-1)}

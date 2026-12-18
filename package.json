@@ -9,11 +9,13 @@
     "build:server": "vite build --ssr src/entry-server.tsx --outDir dist-server --emptyOutDir",
     "postbuild": "npm run build:server && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "validate:favicon": "node scripts/validate-favicon.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
     "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@hookform/resolvers": "^5.7.1",
     "@icons-pack/react-simple-icons": "^13.13.0",
     "@phosphor-icons/react": "^2.1.10",

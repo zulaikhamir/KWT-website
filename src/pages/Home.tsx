@@ -2,6 +2,7 @@ import PageContainer from "@/components/layout/PageContainer";
 import SEO from "@/components/shared/SEO";
 import { siteUrl } from "@/config/site";
 import Hero          from "@/components/sections/home/Hero";
+import MeetupInvite from "@/components/sections/home/MeetupInvite";
 import Announcements from "@/components/sections/home/Announcements";
 import AboutKWT      from "@/components/sections/home/AboutKWT";
 import Impact      from "@/components/sections/home/Impact";
@@ -18,6 +19,7 @@ export default function Home() {
         keywords="Kashmir women tech community, women in tech Kashmir, tech mentorship"
       />
       <Hero />
+      <MeetupInvite />
       <Announcements />
       <AboutKWT />
       <Impact />

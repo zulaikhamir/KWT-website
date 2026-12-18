@@ -78,7 +78,7 @@ export default function SEO({
   title,
   description,
   url,
-  image = "/images/og-image.png",
+  image = "/images/og-image.webp",
   type = "website",
   article,
   twitterCard = "summary_large_image",

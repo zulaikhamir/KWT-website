@@ -1,0 +1,248 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   KWT Meetup — page-scoped styles. Scoped under .meetup so nothing leaks
+   into the rest of the site.
+
+   Palette
+     ivory / white — page surfaces
+     ink           — text
+     rose          — noon chai (Kashmir's pink tea): primary accent
+     blush         — light rose, for tags and on-photo accents
+     lavender      — KWT's brand lavender, secondary accent
+   ────────────────────────────────────────────────────────────────────────── */
+
+@import "@fontsource-variable/geist-mono/index.css";
+
+.meetup {
+  --m-ink: #15181d;
+  --m-stone: #5d6470;
+  --m-ivory: #fbf8f2;
+  --m-ivory-deep: #f3eee5;
+  --m-white: #ffffff;
+  --m-rose: #c9567a;
+  --m-rose-dark: #a8405f;
+  --m-blush: #f6d3dc;
+  --m-blush-soft: #fcf0f3;
+  /* opaque hairline, for gap-px grids */
+  --m-rule-solid: #e7e2d9;
+  --m-lavender: #e4defc;
+  --m-lavender-deep: #7b6fd0;
+  --m-rule: rgb(21 24 29 / 0.11);
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--m-ivory);
+  color: var(--m-ink);
+  font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.meetup ::selection {
+  background: var(--m-blush);
+  color: var(--m-ink);
+}
+
+/* The global stylesheet pins font-family on p/span/h1-h4; re-assert ours. */
+.meetup :is(h1, h2, h3, p, span, li, a, button, dt, dd) {
+  font-family: inherit;
+}
+
+.meetup :is(h1, h2, h3) {
+  font-weight: 400;
+}
+
+/* ─── Type ─────────────────────────────────────────────────────────────── */
+
+.meetup .m-mono {
+  font-family: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.meetup .m-display {
+  /* Sized so "The coldest month." stays on one line beside the hero ticket. */
+  font-size: clamp(2.75rem, 5.6vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.meetup .m-h2 {
+  font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.meetup .m-rule {
+  border-color: var(--m-rule);
+}
+
+/* ─── Hero photo: slow drift ───────────────────────────────────────────── */
+
+@keyframes m-drift {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1.16) translate3d(-1.5%, -1%, 0); }
+}
+
+.meetup .m-drift {
+  animation: m-drift 36s ease-in-out infinite alternate;
+  transform-origin: 60% 40%;
+}
+
+/* ─── Buttons & links ──────────────────────────────────────────────────── */
+
+.meetup .m-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  padding: 0.9rem 1.1rem 0.9rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background: var(--m-rose);
+  color: var(--m-white);
+  transition:
+    background-color 250ms var(--m-ease),
+    box-shadow 350ms var(--m-ease),
+    transform 250ms var(--m-ease);
+}
+
+.meetup .m-btn:hover {
+  background: var(--m-rose-dark);
+  box-shadow: 0 0 0 6px rgb(201 86 122 / 0.16);
+}
+
+.meetup .m-btn:active {
+  transform: scale(0.98);
+}
+
+.meetup .m-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 9999px;
+  background: var(--m-white);
+  color: var(--m-rose);
+  transition: transform 350ms var(--m-ease);
+}
+
+.meetup .m-btn:hover .m-btn-arrow {
+  transform: rotate(-45deg);
+}
+
+/* Underlined link — a rose underline draws in on hover. */
+.meetup .m-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.25rem;
+  font-weight: 500;
+  background:
+    linear-gradient(var(--m-rose), var(--m-rose)) left bottom / 0% 1px no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 35%, transparent), color-mix(in srgb, currentColor 35%, transparent)) left bottom / 100% 1px no-repeat;
+  transition: background-size 500ms var(--m-ease);
+}
+
+.meetup .m-link:hover {
+  background-size: 100% 1px, 100% 1px;
+}
+
+.meetup :is(.m-btn, .m-link, button):focus-visible {
+  outline: 2px solid var(--m-rose);
+  outline-offset: 3px;
+}
+
+/* ─── Terminal cursor ──────────────────────────────────────────────────── */
+
+@keyframes m-blink {
+  50% { opacity: 0; }
+}
+
+.meetup .m-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: -0.15em;
+  background: var(--m-blush);
+  animation: m-blink 1.1s steps(1) infinite;
+}
+
+/* ─── Stickers ─────────────────────────────────────────────────────────────
+   "Who it's for" tags, slapped on like laptop stickers. Each sticker sets
+   --tilt; hover straightens and lifts it. */
+
+.meetup .m-sticker {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.6rem 1.05rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 1px 0 rgb(21 24 29 / 0.05), 0 8px 18px -10px rgb(21 24 29 / 0.3);
+  transition: transform 400ms var(--m-ease), box-shadow 400ms var(--m-ease);
+}
+
+.meetup .m-sticker:hover {
+  transform: rotate(0deg) translateY(-3px) scale(1.04);
+  box-shadow: 0 1px 0 rgb(21 24 29 / 0.05), 0 16px 28px -12px rgb(21 24 29 / 0.4);
+}
+
+/* ─── Closing section ──────────────────────────────────────────────────── */
+
+/* Outline-only display type (the giant date). */
+.meetup .m-outline-light {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.35);
+}
+
+/* A chinar leaf drifting and turning, never landing. */
+@keyframes m-leaf {
+  0%   { transform: translate3d(0, 0, 0) rotate(-12deg); }
+  50%  { transform: translate3d(18px, 26px, 0) rotate(14deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(-12deg); }
+}
+
+.meetup .m-leaf {
+  animation: m-leaf 9s ease-in-out infinite;
+}
+
+/* A gentle bob for the standing fawn. */
+@keyframes m-bob {
+  50% { transform: translateY(-6px); }
+}
+
+.meetup .m-bob {
+  animation: m-bob 4.5s ease-in-out infinite;
+}
+
+/* Terminal / code text, kept in normal case. */
+.meetup .m-term {
+  font-family: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Endless ribbon: the word list is rendered twice, so -50% loops seamlessly. */
+@keyframes m-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.meetup .m-marquee {
+  animation: m-marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meetup .m-marquee { animation: none; }
+
+  .meetup .m-drift,
+  .meetup .m-cursor,
+  .meetup .m-leaf,
+  .meetup .m-bob {
+    animation: none;
+  }
+}

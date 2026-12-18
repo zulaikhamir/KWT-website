@@ -91,6 +91,7 @@ function AnnouncementSlide({
 }) {
   const { tag, title, body, cta } = announcement;
   const TagIcon = TAG_ICON[tag];
+  const isWebLink = cta?.href.startsWith("http");
 
   return (
     <div
@@ -132,10 +133,10 @@ function AnnouncementSlide({
       </div>
 
       {cta &&
-        (cta.href.startsWith("http") ? (
+        (isWebLink || cta.href.startsWith("mailto:") ? (
           <a
             href={cta.href}
-            target="_blank"
+            target={isWebLink ? "_blank" : undefined}
             rel="noreferrer noopener"
             className={CTA_OUTLINE}
           >

@@ -8,6 +8,7 @@ import EventDetail from "./pages/EventDetail";
 import GetInvolved from "./pages/GetInvolved";
 import FAQ         from "./pages/FAQ";
 import Privacy     from "./pages/Privacy";
+import Meetup      from "./pages/Meetup";
 import NotFound    from "./pages/NotFound";
 
 /**
@@ -37,6 +38,7 @@ export default function AppRoutes() {
       <Route path="/get-involved"  element={<GetInvolved />} />
       <Route path="/faq"           element={<FAQ />}         />
       <Route path="/privacy"       element={<Privacy />}     />
+      <Route path="/meetup"        element={<Meetup />}      />
       {import.meta.env.DEV && WallOfGratitude && (
         <Route
           path="/wall-of-gratitude"

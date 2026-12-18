@@ -47,7 +47,7 @@ const template = await readFile(path.join(distDir, "index.html"), "utf8");
  * every declared <Route> with a fixed path EXCEPT those in EXCLUDED_ROUTES and
  * the wildcard "*". Dynamic /events/:slug is expanded from ALL_EVENTS below.
  */
-const STATIC_ROUTES = ["/about", "/events", "/get-involved", "/faq", "/privacy"];
+const STATIC_ROUTES = ["/about", "/events", "/get-involved", "/faq", "/privacy", "/meetup"];
 
 /**
  * Routes that must NEVER receive a static file. /wall-of-gratitude is dev-only
@@ -107,6 +107,10 @@ function extractHead(html) {
 
   const canonical = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/i);
   if (canonical) tags.push(canonical[0]);
+
+  // Structured data (e.g. the schema.org Event on /meetup) for search engines.
+  const jsonLdRe = /<script\b[^>]*\btype="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi;
+  for (const [tag] of html.matchAll(jsonLdRe)) tags.push(tag);
 
   return tags;
 }
