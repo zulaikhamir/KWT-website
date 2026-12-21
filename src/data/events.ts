@@ -6,7 +6,7 @@ import aiCareerQaImage from "@/assets/images/events/ai-career-community-qa.webp"
 import professionalNetworkingImage from "@/assets/images/events/professional-communication-networking.webp";
 import resumeReviewImage from "@/assets/images/events/resume-review.webp";
 import dronesAiImage from "@/assets/images/events/when-drones-meet-ai.webp";
-import meetupHeroImage from "@/assets/meetup/hero-dal-winter.webp";
+import { MEETUP, MEETUP_IMAGES, MEETUP_LINKS } from "./meetup";
 
 export function isEventPast(dateISO: string): boolean {
   const today = new Date();
@@ -35,18 +35,21 @@ export const ALL_EVENTS: EventCardData[] = [
   {
     // KWT In-Person Meetup
     slug: "kwt-meetup-2027",
-    dateShort: "JAN 20",
-    dateISO: "2027-01-20",
+    dateShort: MEETUP.dateBadge,
+    dateISO: MEETUP.date,
+    time: MEETUP.time,
     category: "In-Person Meetup",
-    title: "KWT Meetup — Kashmir",
+    title: MEETUP.name,
     description:
-      "An in-person meetup for women in tech in Kashmir. Kahwa, speakers, a panel, and real conversations. 50–80 spots available.",
+      "Join us for our first in-person meetup in Kashmir, with kahwa, short talks and a panel discussion.",
+    note: "Free to attend. Host approval required.",
     format: "In-Person",
-    location: "Kashmir",
-    image: meetupHeroImage,
+    location: `${MEETUP.city}, ${MEETUP.region}`,
+    image: MEETUP_IMAGES.heroDalWinter,
     imageFit: "cover",
     aboutLabel: "About the meetup",
     href: "/meetup",
+    registrationUrl: MEETUP_LINKS.register,
   },
 
   {

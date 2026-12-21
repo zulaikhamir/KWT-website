@@ -1,4 +1,5 @@
 import { CalendarCheck, Megaphone, Lifebuoy, Books } from "@phosphor-icons/react";
+import { VOLUNTEER_FORM_URL } from "@/config/site";
 import SectionWrapper from "@/components/shared/SectionWrapper";
 import CtaLink from "@/components/shared/CtaLink";
 
@@ -46,7 +47,7 @@ export default function Volunteer() {
   contribute.
 </p>
           <CtaLink
-            href="https://tally.so/r/44leEO"
+            href={VOLUNTEER_FORM_URL}
             target="_blank"
             rel="noreferrer noopener"
             variant="outline"

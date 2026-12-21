@@ -69,7 +69,7 @@ function PrimaryButton({
   children: ReactNode;
 }) {
   return (
-    <a href={href} className="m-btn">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="m-btn">
       {children}
       <span className="m-btn-arrow">
         <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
@@ -127,8 +127,8 @@ function Nav() {
             className="h-5 w-auto"
           />
         </Link>
-        <a href={MEETUP_LINKS.register} className="m-link text-sm">
-          Save my spot
+        <a href={MEETUP_LINKS.register} target="_blank" rel="noopener noreferrer" className="m-link text-sm">
+          Request to join on Luma
           <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
         </a>
       </nav>
@@ -195,8 +195,8 @@ function Hero() {
               {...enter(0.45)}
               className="mt-7 max-w-md text-lg leading-relaxed text-white/85"
             >
-              An in-person meetup for women in tech in Kashmir. Kahwa, good
-              people, real conversations.
+              Our first in-person meetup in {MEETUP.city}, Kashmir. Join us for
+              kahwa, short talks and a panel. Free with host approval.
             </motion.p>
 
             <motion.div
@@ -204,10 +204,10 @@ function Hero() {
               className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"
             >
               <PrimaryButton href={MEETUP_LINKS.register}>
-                Save my spot
+                Request to join on Luma
               </PrimaryButton>
               <a
-                href={MEETUP_LINKS.partner}
+                href={MEETUP_LINKS.partner} target="_blank" rel="noopener noreferrer"
                 className="m-link text-[0.9375rem] text-white"
               >
                 Partner with us
@@ -227,11 +227,12 @@ function Hero() {
 
         <motion.dl
           {...enter(0.75)}
-          className="mt-14 grid grid-cols-3 gap-4 border-t border-white/20 pt-5"
+          className="mt-14 grid grid-cols-2 gap-4 border-t border-white/20 sm:grid-cols-4 pt-5"
         >
           {[
-            ["When", "20 Jan 2027"],
-            ["Where", MEETUP.venue ?? `${MEETUP.region} · venue TBA`],
+            ["When", MEETUP.dateShort],
+            ["Time", MEETUP.time],
+            ["Where", MEETUP.venue ?? `${MEETUP.city} · venue TBA`],
             ["Spots", MEETUP.capacity],
           ].map(([k, v]) => (
             <div key={k}>
@@ -363,7 +364,7 @@ function Terminal() {
         <p className="text-white/50">› job title: not required</p>
         <p className="text-white/50">› students: very welcome</p>
         <p>
-          <span className="text-[var(--m-blush)]">✓</span> seat saved for you
+          <span className="text-[var(--m-blush)]">✓</span> ready to request a spot
         </p>
       </div>
     </div>
@@ -714,6 +715,7 @@ function Involved() {
                   <FadeUp delay={i * 0.06}>
                     <a
                       href={g.href}
+                      {...(g.href.startsWith("https:") && { target: "_blank", rel: "noopener noreferrer" })}
                       className="group flex items-center justify-between gap-6 py-6"
                     >
                       <div>
@@ -883,7 +885,7 @@ function Closing() {
         aria-hidden="true"
         className="m-outline-light pointer-events-none absolute top-16 left-1/2 -z-10 -translate-x-1/2 text-[28vw] leading-none font-medium tracking-[-0.03em] whitespace-nowrap select-none"
       >
-        20.01.27
+        {MEETUP.dateStamp}
       </p>
 
       {/* one real chinar leaf, drifting */}
@@ -896,10 +898,10 @@ function Closing() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 pb-40 sm:pb-52 lg:grid-cols-[1fr_auto]">
         <FadeUp>
-          <p className="m-mono text-white/70">Wednesday · Kashmir</p>
+          <p className="m-mono text-white/70">{MEETUP.dateLong} · {MEETUP.time}</p>
           <h2 id="closing-title" className="m-display mt-6 text-white">
-            See you on{" "}
-            <Accent className="text-[var(--m-blush)]">the 20th.</Accent>
+            See you{" "}
+            <Accent className="text-[var(--m-blush)]">in {MEETUP.city}.</Accent>
           </h2>
           <p className="mt-7 max-w-md text-lg leading-relaxed text-white/80">
             Come for the talks, stay for the noon chai, leave with people
@@ -907,10 +909,10 @@ function Closing() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <PrimaryButton href={MEETUP_LINKS.register}>
-              Save my spot
+              Request to join on Luma
             </PrimaryButton>
             <a
-              href={MEETUP_LINKS.partner}
+              href={MEETUP_LINKS.partner} target="_blank" rel="noopener noreferrer"
               className="m-link text-[0.9375rem] text-white"
             >
               Partner with us

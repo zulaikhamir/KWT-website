@@ -297,21 +297,32 @@ export default function EventFlipCard({
                     {event.note}
                   </p>
                 )}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-3">
+                {event.registrationUrl && (
+                  <a
+                    href={event.registrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-navy-deep hover:bg-white/90"
+                  >
+                    Request to join on Luma
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                )}
                 <a
                   href={event.href}
                   {...(event.href.startsWith("http")
                     ? { target: "_blank", rel: "noreferrer noopener" }
                     : {})}
                   onClick={(e) => e.stopPropagation()}
-                  className={cn(
+                  className={event.registrationUrl ? "inline-flex items-center gap-1 text-xs text-white hover:underline" : cn(
                     "inline-flex items-center gap-1.5 rounded-full px-5 py-2",
                     "bg-white text-xs font-semibold tracking-[-0.005em] text-[var(--color-primary)]",
                     "transition-all duration-150 hover:bg-white/90 active:scale-[0.98]",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60",
                   )}
                 >
-                  Register
+                  {event.registrationUrl ? "View details" : "Register"}
                   {event.href.startsWith("http") ? (
                     <ArrowUpRight size={12} strokeWidth={2.4} aria-hidden="true" />
                   ) : (

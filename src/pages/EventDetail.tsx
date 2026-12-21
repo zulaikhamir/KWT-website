@@ -174,7 +174,7 @@ const CTA_GHOST = cn(
 function RegisterButton({ href }: { href: string }) {
   const label = (
     <>
-      Register for this event
+      {href.startsWith("https://luma.com/") ? "Request to join on Luma" : "Register for this event"}
       <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
     </>
   );
@@ -278,7 +278,7 @@ function EventSummaryCard({
               </Link>
             </>
           ) : (
-            <RegisterButton href={event.href} />
+            <RegisterButton href={event.registrationUrl ?? event.href} />
           )}
         </div>
       </div>

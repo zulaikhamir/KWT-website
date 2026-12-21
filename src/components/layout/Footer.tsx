@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { LUMA_CALENDAR_URL } from "@/config/site";
 import footerLogo from "@/assets/images/logo-transparent.webp";
 
 const exploreLinks = [
@@ -11,6 +12,11 @@ const exploreLinks = [
 ];
 
 const socials = [
+  {
+    label: "Luma calendar",
+    href: LUMA_CALENDAR_URL,
+    path: "M7 1h2v3h6V1h2v3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V1ZM4 10v10h16V10H4Zm3 3h3v3H7z",
+  },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/kashmiri-women-in-tech",

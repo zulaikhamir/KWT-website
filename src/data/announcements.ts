@@ -1,3 +1,4 @@
+import { LUMA_CALENDAR_URL } from "@/config/site";
 import { isEventPast } from "./events";
 import { MEETUP, MEETUP_LINKS } from "./meetup";
 import { MEMBER_COUNT } from "./stats";
@@ -18,11 +19,10 @@ export interface Announcement {
   /** Last day to show a time-sensitive announcement, inclusive. */
   expiresOn?: string;
   tag: AnnouncementTag;
-  /** One line. Truncates in the banner — keep it under ~60 characters. */
+  /** Short announcement heading. */
   title: string;
   /**
-   * One short sentence under the title. Clamped to two lines in the banner —
-   * anything longer belongs on the page the CTA points to.
+   * Short description shown below the heading.
    */
   body?: string;
   /** Optional call to action. Internal paths route in-app; http(s) opens a new tab. */
@@ -34,21 +34,30 @@ export interface Announcement {
   published?: boolean;
 }
 
-/** How many announcements the banner rotates through. */
+/** Show the first two updates immediately and keep the rest expandable. */
 export const MAX_VISIBLE_ANNOUNCEMENTS = 4;
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     id: "kwt-meetup-jan-2027",
-    dateISO: "2026-12-18",
+    dateISO: "2026-12-21",
     expiresOn: MEETUP.date,
     tag: "Event",
-    title: `${MEETUP.name} in ${MEETUP.region}`,
-    body: `${MEETUP.dateLong}. Join us in person for kahwa, talks and a panel. ${MEETUP.capacity} spots.`,
+    title: `Join our first in-person meetup in ${MEETUP.city}`,
+    body: `${MEETUP.dateLong} · ${MEETUP.time}. Free with host approval.`,
     cta: {
-      label: "Request a spot",
+      label: "Request to join on Luma",
       href: MEETUP_LINKS.register,
     },
+  },
+
+  {
+    id: "luma-calendar",
+    dateISO: "2026-12-21",
+    tag: "New",
+    title: "Our new event calendar is on Luma",
+    body: "Subscribe to hear about new workshops, talks and meetups.",
+    cta: { label: "Subscribe to our Luma calendar", href: LUMA_CALENDAR_URL },
   },
 
   {

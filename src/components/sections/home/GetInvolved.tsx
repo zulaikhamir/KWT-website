@@ -1,3 +1,4 @@
+import { PARTNER_FORM_URL } from "@/config/site";
 import { ArrowRight } from "lucide-react";
 import { IdentificationBadge, Toolbox, Handshake, Gift } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
@@ -34,8 +35,8 @@ const CARDS: CardDef[] = [
     title:  "Partner With Us",
     body:   "Work with KWT through your university, company, nonprofit, or community.",
     cta:    "Partner With Us",
-    action: "internal",
-    href:   "/get-involved#partner",
+    action: "external",
+    href:   PARTNER_FORM_URL,
   },
   {
     icon:   Gift,
