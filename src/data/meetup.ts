@@ -3,6 +3,7 @@
  * Edit the details, links, plan and FAQ here; the components only render it.
  */
 
+import { PARTNER_FORM_URL, VOLUNTEER_FORM_URL } from "@/config/site";
 import heroDalWinter from "@/assets/meetup/hero-dal-winter.webp";
 // From public/techmeetup_asset: the houseboat, plus cut-outs (backgrounds removed) of the tea and fawns.
 import kahwaGlass from "@/assets/meetup/kahwa-glass.webp";
@@ -18,10 +19,22 @@ import chinarLeaf from "@/assets/meetup/chinar-leaf.webp";
 // "Get involved": cut-out of pour.webp (background, and with it the watermark, removed).
 import teaPour from "@/assets/meetup/tea-pour.webp";
 
+const date = "2027-01-23";
+const day = new Date(date + "T00:00:00+05:30");
+const formatDate = (options: Intl.DateTimeFormatOptions) =>
+  day.toLocaleDateString("en-GB", { ...options, timeZone: "Asia/Kolkata" });
+
 export const MEETUP = {
   name: "KWT Meetup",
-  date: "2027-01-20",
-  dateLong: "Wednesday, 20 January 2027",
+  date,
+  dateStamp: formatDate({ day: "2-digit", month: "2-digit", year: "2-digit" }).replaceAll("/", "."),
+  dateLong: formatDate({ weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+  dateShort: formatDate({ day: "numeric", month: "short", year: "numeric" }),
+  dateBadge: day.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "Asia/Kolkata" }).toUpperCase(),
+  time: "11 am–3 pm IST",
+  start: `${date}T11:00:00+05:30`,
+  end: `${date}T15:00:00+05:30`,
+  city: "Srinagar",
   region: "Kashmir",
   /** Set to the venue name once confirmed; null shows "Venue to be announced". */
   venue: null as string | null,
@@ -36,10 +49,10 @@ function mailto(subject: string): string {
 
 /** Swap any of these for a Google Form / Tally / Luma link when one exists. */
 export const MEETUP_LINKS = {
-  register: mailto("I'd like to join the KWT Meetup"),
+  register: "https://luma.com/qo4vsod4",
   speak: mailto("Speaking at the KWT Meetup"),
-  partner: mailto("Partnering with the KWT Meetup"),
-  volunteer: mailto("Volunteering at the KWT Meetup"),
+  partner: PARTNER_FORM_URL,
+  volunteer: VOLUNTEER_FORM_URL,
   contact: `mailto:${CONTACT_EMAIL}`,
   contactEmail: CONTACT_EMAIL,
 } as const;
@@ -89,9 +102,9 @@ export const GET_INVOLVED = [
 
 export const MEETUP_FAQ = [
   { q: "Who can come?", a: "Women and girls in STEM from Kashmir or with roots here — students very much included. Partners and sponsors are welcome to reach out." },
-  { q: "Where is it?", a: "In Kashmir. We'll share the venue with everyone who signs up as soon as it's confirmed." },
-  { q: "How do I get a spot?", a: "There are 50–80 spots. Request one and we'll confirm by email." },
-  { q: "Does it cost anything?", a: "We'll share details with your confirmation." },
+  { q: "Where is it?", a: `In ${MEETUP.city}, Kashmir. We'll share the venue once it's confirmed.` },
+  { q: "How do I get a spot?", a: "Select “Request to join on Luma” and complete the registration form. Your spot is confirmed once the host approves your request." },
+  { q: "Does it cost anything?", a: "The meetup is free. Registration requires host approval." },
 ] as const;
 
 export interface MediaCredit {

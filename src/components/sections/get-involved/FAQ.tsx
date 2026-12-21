@@ -1,3 +1,4 @@
+import { LUMA_CALENDAR_URL } from "@/config/site";
 import { Plus } from "lucide-react";
 import SectionWrapper from "@/components/shared/SectionWrapper";
 
@@ -49,6 +50,16 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     question: "What can I expect from KWT?",
     answer:
       "Sessions, workshops, community discussions, opportunities, resources, and people you can learn from and build with.",
+  },
+  {
+    question: "How do I register for events and get updates?",
+    answer: (
+      <>
+        Open the <A href={LUMA_CALENDAR_URL}>KWT calendar on Luma</A> and
+        select an event to register. If approval is required, wait for the host
+        to confirm your spot. Subscribe to the calendar for future announcements.
+      </>
+    ),
   },
   {
     question: "Can I participate remotely?",

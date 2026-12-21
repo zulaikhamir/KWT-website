@@ -1,3 +1,4 @@
+import { PARTNER_FORM_URL } from "@/config/site";
 import SectionWrapper from "@/components/shared/SectionWrapper";
 import SectionHeading from "@/components/shared/SectionHeading";
 import CtaLink from "@/components/shared/CtaLink";
@@ -45,7 +46,7 @@ export default function PartnerWithUs() {
       </div>
 
       <CtaLink
-        href="https://tally.so/r/kd8MrM"
+        href={PARTNER_FORM_URL}
         target="_blank"
         rel="noreferrer noopener"
         variant="outline"

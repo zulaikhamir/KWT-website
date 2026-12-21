@@ -1,3 +1,6 @@
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { LUMA_CALENDAR_URL } from "@/config/site";
+
 const heroImage = "/images/hero-image.webp";
 
 export default function EventsHeader() {
@@ -55,6 +58,22 @@ export default function EventsHeader() {
   career sessions, KWT creates opportunities for Kashmiri women to learn,
   connect, and grow together.
 </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href="#upcoming-events"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-navy-deep hover:bg-white/90"
+            >
+              Upcoming events <ArrowDown size={16} aria-hidden="true" />
+            </a>
+            <a
+              href={LUMA_CALENDAR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-medium text-white hover:bg-white/10"
+            >
+              View Luma calendar <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

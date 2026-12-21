@@ -55,6 +55,8 @@ export interface EventCardData {
 
   /** URL for the register / details link */
   href: string;
+  /** Direct registration link when href leads to a separate details page. */
+  registrationUrl?: string;
 }
 export interface EventCardProps {
   event: EventCardData;

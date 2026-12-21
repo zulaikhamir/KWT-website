@@ -1,32 +1,22 @@
-import { useEffect, useMemo, useState } from "react";
-
+import { useState } from "react";
 import { Link } from "react-router-dom";
-
 import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
   CalendarDays,
+  ChevronDown,
   Megaphone,
   Sparkles,
   TrendingUp,
   X,
 } from "lucide-react";
 
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-
 import {
   getLatestAnnouncements,
   type Announcement,
   type AnnouncementTag,
 } from "@/data/announcements";
-
-import { cn } from "@/lib/utils";
-
-/**
- * Time each announcement stays on screen before the banner advances.
- */
-const ROTATE_MS = 3500;
 
 const TAG_ICON: Record<AnnouncementTag, typeof Megaphone> = {
   New: Sparkles,
@@ -36,258 +26,80 @@ const TAG_ICON: Record<AnnouncementTag, typeof Megaphone> = {
   Opportunity: Briefcase,
 };
 
-// Same pill style for every tag — true dark navy fill so it reads as dark, not lavender
-const TAG_STYLE: Record<AnnouncementTag, string> = {
-  New:         "bg-[var(--color-accent)] text-[var(--color-primary)] ring-1 ring-[var(--color-accent)]",
-Event:       "bg-[var(--color-accent)] text-[var(--color-primary)] ring-1 ring-[var(--color-accent)]",
-Recap:       "bg-[var(--color-accent)] text-[var(--color-primary)] ring-1 ring-[var(--color-accent)]",
-Milestone:   "bg-[var(--color-accent)] text-[var(--color-primary)] ring-1 ring-[var(--color-accent)]",
-Opportunity: "bg-[var(--color-accent)] text-[var(--color-primary)] ring-1 ring-[var(--color-accent)]",
-};
+const linkStyle =
+  "mt-4 inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-sm font-medium transition-colors hover:border-white/70 hover:bg-white/10";
 
-// Outline CTA — sits on the dark band, so it borrows white rather than brand navy.
-const CTA_OUTLINE = cn(
-  "group/cta inline-flex shrink-0 items-center gap-2 rounded-full",
-  "border border-white/25 px-5 py-2.5",
-  "text-sm font-medium tracking-[-0.005em] text-white",
-  "hover:border-[var(--color-accent)]/70 hover:bg-white/10",
-  "active:scale-[0.98] transition-all duration-200",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/60",
-);
-
-// ─── Reduced motion ───────────────────────────────────────────────────────────
-
-/**
- * Tracks the user's prefers-reduced-motion setting, and updates if it changes.
- */
-function usePrefersReducedMotion(): boolean {
-  const [prefers, setPrefers] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const onChange = (event: MediaQueryListEvent) => setPrefers(event.matches);
-
-    query.addEventListener("change", onChange);
-
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-
-  return prefers;
-}
-
-// ─── One slide of the ticker ──────────────────────────────────────────────────
-
-function AnnouncementSlide({
-  announcement,
-  isActive,
-}: {
-  announcement: Announcement;
-  isActive: boolean;
-}) {
-  const { tag, title, body, cta } = announcement;
-  const TagIcon = TAG_ICON[tag];
-  const isWebLink = cta?.href.startsWith("http");
+function AnnouncementItem({ item }: { item: Announcement }) {
+  const { tag, title, body, cta } = item;
+  const Icon = TAG_ICON[tag];
 
   return (
-    <div
-      className={cn(
-        "col-start-1 row-start-1",
-        "flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8",
-        "transition-all duration-500 ease-out",
-        isActive
-          ? "translate-x-0 opacity-100"
-          : "pointer-events-none -translate-x-3 opacity-0",
-      )}
-      aria-hidden={!isActive}
-      inert={!isActive}
-    >
-      <div className="min-w-0 flex-1">
-        <span
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full",
-            "px-3 py-1.5",
-            "text-[11px] font-bold uppercase tracking-[0.12em]",
-            TAG_STYLE[tag],
-          )}
+    <article className="flex flex-col items-start">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-white/70">
+        <Icon size={15} aria-hidden="true" />
+        {tag}
+      </span>
+      <h3 className="mt-3 text-xl font-semibold tracking-tight">{title}</h3>
+      {body && <p className="mt-2 flex-1 text-sm leading-6 text-white/75">{body}</p>}
+      {cta && (cta.href.startsWith("/") ? (
+        <Link to={cta.href} className={linkStyle}>
+          {cta.label}
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      ) : (
+        <a
+          href={cta.href}
+          target={cta.href.startsWith("http") ? "_blank" : undefined}
+          rel="noopener noreferrer"
+          className={linkStyle}
         >
-          <TagIcon size={11} strokeWidth={2.4} aria-hidden="true" />
-          {tag}
-        </span>
-
-        {/* Wraps to two lines on phones, where a single line would ellipsis
-            away most of the headline; stays one line once there's room. */}
-        <h3 className="mt-3.5 line-clamp-2 text-base font-semibold tracking-[-0.015em] text-white sm:line-clamp-1 sm:text-lg">
-          {title}
-        </h3>
-
-        {body && (
-          <p className="mt-2 line-clamp-2 max-w-2xl text-sm leading-6 text-white/55">
-            {body}
-          </p>
-        )}
-      </div>
-
-      {cta &&
-        (isWebLink || cta.href.startsWith("mailto:") ? (
-          <a
-            href={cta.href}
-            target={isWebLink ? "_blank" : undefined}
-            rel="noreferrer noopener"
-            className={CTA_OUTLINE}
-          >
-            {cta.label}
-
-            <ArrowUpRight
-              size={15}
-              strokeWidth={2.2}
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-            />
-          </a>
-        ) : (
-          <Link to={cta.href} className={CTA_OUTLINE}>
-            {cta.label}
-
-            <ArrowRight
-              size={15}
-              strokeWidth={2.2}
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover/cta:translate-x-0.5"
-            />
-          </Link>
-        ))}
-    </div>
+          {cta.label}
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      ))}
+    </article>
   );
 }
 
-// ─── Announcements ticker ─────────────────────────────────────────────────────
+const gridStyle =
+  "grid gap-6 max-md:divide-y max-md:divide-white/15 max-md:[&>article:not(:last-child)]:pb-6 md:grid-cols-2 md:gap-12 md:[&>article+article]:border-l md:[&>article+article]:border-white/15 md:[&>article+article]:pl-12";
 
 export default function Announcements() {
-  const announcements = useMemo(() => getLatestAnnouncements(), []);
-
-  const revealRef = useScrollReveal<HTMLDivElement>();
-
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  const [index, setIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  // NEW: controls whether the entire announcement banner is dismissed.
-  const [isDismissed, setIsDismissed] = useState(false);
-
-  const canRotate =
-    announcements.length > 1 && !prefersReducedMotion;
-
-  // Keyed on `index` so picking a segment restarts the full interval rather
-  // than advancing again a moment later.
-  useEffect(() => {
-    if (!canRotate || isPaused || isDismissed) return;
-
-    const timer = setTimeout(
-      () => setIndex((current) => (current + 1) % announcements.length),
-      ROTATE_MS,
-    );
-
-    return () => clearTimeout(timer);
-  }, [
-    index,
-    canRotate,
-    isPaused,
-    isDismissed,
-    announcements.length,
-  ]);
-
-  // Nothing published or banner dismissed.
-  if (announcements.length === 0 || isDismissed) {
-    return null;
-  }
+  const [dismissed, setDismissed] = useState(false);
+  const announcements = getLatestAnnouncements();
+  if (dismissed || announcements.length === 0) return null;
 
   return (
-    <section
-      id="announcements"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
-      className={cn(
-        "relative isolate w-full overflow-hidden",
-        "border-y border-white/10 bg-navy-deep",
-        "shadow-[0_16px_36px_-24px_rgba(17,28,58,0.65)]",
-      )}
-    >
-      {/* Subtle top-edge highlight — matches footer style */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/15 to-transparent"
-      />
-
-      <div
-        ref={revealRef}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Latest news and announcements from KWT"
-        className={cn(
-          "kwt-reveal mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)]",
-          "px-6 py-5 pb-14 sm:py-7 sm:pb-16 lg:px-8",
-        )}
-      >
-        {announcements.map((announcement, i) => (
-          <AnnouncementSlide
-            key={announcement.id}
-            announcement={announcement}
-            isActive={i === index}
-          />
-        ))}
-      </div>
-
-      {/* Slide pills — clickable, centred along the bottom edge */}
-      {announcements.length > 1 && (
-        <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2 sm:bottom-6">
-          {announcements.map((announcement, i) => (
-            <button
-              key={announcement.id}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Show announcement ${i + 1} of ${announcements.length}: ${announcement.title}`}
-              aria-current={i === index}
-              className="group/pill p-1.5 focus-visible:outline-none"
-            >
-              <span
-                className={cn(
-                  "block h-1 rounded-full transition-all duration-300",
-                  "group-focus-visible/pill:ring-2 group-focus-visible/pill:ring-white/40",
-                  i === index
-                    ? "w-5 bg-white/80"
-                    : "w-1 bg-white/25 group-hover/pill:bg-white/45",
-                )}
-              />
-            </button>
+    <section id="announcements" aria-labelledby="updates-title" className="bg-navy-deep text-white">
+      <div className="relative mx-auto max-w-6xl px-6 py-9 lg:px-8">
+        <h2 id="updates-title" className="sr-only">KWT announcements</h2>
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          aria-label="Dismiss announcements"
+          className="absolute top-4 right-4 rounded-full p-2 text-white/70 hover:bg-white/10 hover:text-white"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+        <div className={gridStyle}>
+          {announcements.slice(0, 2).map((item) => (
+            <AnnouncementItem key={item.id} item={item} />
           ))}
         </div>
-      )}
-
-      {/* Dismiss button */}
-      <button
-        type="button"
-        onClick={() => setIsDismissed(true)}
-        aria-label="Dismiss announcements"
-        className={cn(
-          "absolute right-4 top-4 z-10",
-          "rounded-full p-2",
-          "text-white/60 transition-colors duration-200",
-          "hover:bg-white/10 hover:text-white",
-          "focus-visible:outline-none",
-          "focus-visible:ring-2",
-          "focus-visible:ring-[var(--color-accent)]/60",
+        {announcements.length > 2 && (
+          <details className="group mt-7 border-t border-white/15 pt-5">
+            <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-sm font-medium text-white/75 hover:text-white [&::-webkit-details-marker]:hidden">
+              More community updates
+              <ChevronDown size={16} aria-hidden="true" className="group-open:rotate-180" />
+            </summary>
+            <div className={`mt-6 ${gridStyle}`}>
+              {announcements.slice(2).map((item) => (
+                <AnnouncementItem key={item.id} item={item} />
+              ))}
+            </div>
+          </details>
         )}
-      >
-        <X size={18} strokeWidth={2} aria-hidden="true" />
-      </button>
+      </div>
     </section>
   );
 }

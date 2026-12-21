@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 
 import SEO from "@/components/shared/SEO";
 import { siteUrl } from "@/config/site";
-import { MEETUP } from "@/data/meetup";
+import { MEETUP, MEETUP_LINKS } from "@/data/meetup";
 
 /**
  * The page body is code-split: it's the only page that uses framer-motion, so
@@ -16,7 +16,7 @@ import { MEETUP } from "@/data/meetup";
 const MeetupBody = lazy(() => import("@/components/meetup/MeetupBody"));
 
 const PATH = "/meetup";
-const TITLE = `${MEETUP.name} — Kashmir, 20 January 2027`;
+const TITLE = `${MEETUP.name} — ${MEETUP.city}, ${MEETUP.dateShort}`;
 const DESCRIPTION =
   "An in-person meetup for women in tech in Kashmir. Kahwa, speakers, a panel, and real conversations. 50–80 spots.";
 
@@ -26,13 +26,15 @@ const EVENT_JSON_LD = {
   "@type": "Event",
   name: MEETUP.name,
   description: DESCRIPTION,
-  startDate: MEETUP.date,
+  startDate: MEETUP.start,
+  endDate: MEETUP.end,
+  offers: { "@type": "Offer", url: MEETUP_LINKS.register, price: 0, priceCurrency: "INR" },
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
   location: {
     "@type": "Place",
     name: MEETUP.venue ?? "Venue to be announced",
-    address: { "@type": "PostalAddress", addressRegion: "Kashmir", addressCountry: "IN" },
+    address: { "@type": "PostalAddress", addressLocality: MEETUP.city, addressRegion: MEETUP.region, addressCountry: "IN" },
   },
   image: [siteUrl("/meetup/og.webp")],
   organizer: { "@type": "Organization", name: "Kashmiri Women in Tech", url: siteUrl("/") },

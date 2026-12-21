@@ -64,7 +64,7 @@ export default function Ticket({ className }: { className?: string }) {
           <div className="px-6 pt-6">
             <div className="flex items-center justify-between">
               <span className="m-mono !text-[0.625rem] text-[var(--m-ink)]/55">KWT · No. 0001</span>
-              <span className="m-mono !text-[0.625rem] rounded-full bg-[var(--m-blush)] px-2 py-0.5">Admit one</span>
+              <span className="m-mono !text-[0.625rem] rounded-full bg-[var(--m-blush)] px-2 py-0.5">In person</span>
             </div>
 
             <p className="mt-6 text-[2.5rem] leading-[0.9] tracking-[-0.02em]">
@@ -74,9 +74,9 @@ export default function Ticket({ className }: { className?: string }) {
 
             <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-dashed border-[var(--m-ink)]/25 pt-5">
               {[
-                ["Date", "20 Jan 2027"],
-                ["Spots", MEETUP.capacity],
-                ["Where", MEETUP.region],
+                ["Date", MEETUP.dateShort],
+                ["Time", MEETUP.time],
+                ["Where", MEETUP.city],
                 ["Venue", MEETUP.venue ?? "Coming soon"],
               ].map(([k, v]) => (
                 <div key={k}>
@@ -108,9 +108,9 @@ export default function Ticket({ className }: { className?: string }) {
               ))}
             </div>
             <span className="m-mono !text-[0.5625rem] text-right leading-tight text-[var(--m-ink)]/55">
-              Seat saved
+              Host approval
               <br />
-              for you
+              required
             </span>
           </div>
         </div>

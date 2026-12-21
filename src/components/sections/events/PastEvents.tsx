@@ -29,7 +29,7 @@ export default function PastEvents() {
       <SectionHeading
         eyebrow="Where we've been"
         title="Past events"
-        description="A look back at the sessions, meetups, and conversations that have shaped the KWT community."
+        description="Explore previous sessions, speakers and community highlights."
         className="mb-12"
       />
 

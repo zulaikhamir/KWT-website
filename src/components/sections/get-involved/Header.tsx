@@ -1,9 +1,13 @@
+import { LUMA_CALENDAR_URL, PARTNER_FORM_URL } from "@/config/site";
+import { ArrowUpRight } from "lucide-react";
+
 const heroImage = "/images/hero-image.webp";
 
 const paths = [
   { label: "Become a member", href: "#membership-paths" },
+  { label: "Follow events on Luma", href: LUMA_CALENDAR_URL },
   { label: "Volunteer",       href: "#volunteer"      },
-  { label: "Partner with us", href: "#partner-with-us" },
+  { label: "Partner with us", href: PARTNER_FORM_URL },
   { label: "Sponsor KWT",     href: "#sponsor-kwt"    },
 ];
 
@@ -41,9 +45,11 @@ export default function Header() {
               <a
                 key={path.href}
                 href={path.href}
+                {...(path.href.startsWith("https:") && { target: "_blank", rel: "noopener noreferrer" })}
                 className="rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-[0.9375rem] text-white/85 backdrop-blur-sm transition-colors duration-200 hover:border-white/60 hover:bg-white/10 hover:text-white"
               >
                 {path.label}
+                {path.href.startsWith("https:") && <ArrowUpRight className="ml-1 inline size-4" aria-hidden="true" />}
               </a>
             ))}
           </nav>

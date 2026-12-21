@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import { ArrowRight, CalendarDays, Mail, X } from "lucide-react";
+import { ArrowRight, CalendarDays, ArrowUpRight, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { isEventPast } from "@/data/events";
@@ -58,19 +58,21 @@ export default function MeetupInvite() {
             </Dialog.Title>
             <p className="mt-3 flex items-center gap-2 text-sm font-medium">
               <CalendarDays size={17} aria-hidden="true" />
-              <time dateTime={MEETUP.date}>{MEETUP.dateLong}</time>
+              <time dateTime={MEETUP.date}>{MEETUP.dateLong} · {MEETUP.time}</time>
             </p>
             <Dialog.Description className="mt-4 text-[0.95rem] leading-6 text-secondary">
-              Join Kashmiri women in tech for kahwa, short talks and a panel discussion. Request one of {MEETUP.capacity} spots by email.
+              Join Kashmiri women in tech for kahwa, short talks and a panel discussion. The meetup is free and requires host approval.
             </Dialog.Description>
             <div className="mt-4 flex flex-col sm:mt-6 items-center gap-2 sm:flex-row sm:gap-5">
               <a
                 href={MEETUP_LINKS.register}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-primary/90 sm:w-auto"
               >
-                <Mail size={16} aria-hidden="true" />
-                Register by email
+                Request to join on Luma
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <Link
                 to="/meetup"
