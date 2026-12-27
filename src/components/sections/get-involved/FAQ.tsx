@@ -74,37 +74,29 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
 
 export default function FAQ() {
   return (
-    <SectionWrapper id="faq" tone="surface" divided>
+    <SectionWrapper id="faq" tone="surface">
       <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[0.8fr_1.2fr]">
-        {/* Left column flows with the section; only the inner block is sticky,
-            so the heading rides the page scroll, holds below the navbar while
-            the questions scroll past, then leaves with the section. */}
         <div>
-          <div className="lg:sticky lg:top-32">
-            <p className="eyebrow">Questions</p>
-            <h2 className="heading mt-5">Frequently asked</h2>
+          <div className="lg:sticky lg:top-28">
+            <h2 className="heading">Frequently asked</h2>
+            <p className="mt-5 max-w-xs text-[1.0625rem] leading-relaxed text-[var(--color-secondary)]">
+              Something we didn't cover? The{" "}
+              <A href="https://tally.so/r/kd8MrM">contact form</A> comes straight to the team.
+            </p>
           </div>
         </div>
 
-        <dl className="divide-y divide-hairline border-y border-hairline">
+        <div className="divide-y divide-[var(--color-primary)]/12">
           {faqs.map((faq) => (
-            <details key={faq.question} className="group py-6">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
-                <dt className="subheading transition-colors group-hover:text-[var(--color-primary)]/70">
-                  {faq.question}
-                </dt>
-                <Plus
-                  className="mt-0.5 size-5 shrink-0 text-[var(--color-secondary)] transition-transform duration-300 group-open:rotate-45"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
+            <details key={faq.question} className="group py-6 first:pt-1">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-sm text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-[var(--color-primary)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-pink [&::-webkit-details-marker]:hidden">
+                {faq.question}
+                <Plus className="mt-0.5 size-6 shrink-0 transition-transform duration-300 group-open:rotate-45" strokeWidth={1.6} aria-hidden="true" />
               </summary>
-              <dd className="mt-4 max-w-2xl text-[1.0625rem] leading-7 text-[var(--color-secondary)]">
-                {faq.answer}
-              </dd>
+              <p className="mt-3 max-w-2xl pr-10 text-[1.0625rem] leading-relaxed text-[var(--color-secondary)]">{faq.answer}</p>
             </details>
           ))}
-        </dl>
+        </div>
       </div>
     </SectionWrapper>
   );

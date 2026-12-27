@@ -1,6 +1,7 @@
 import PageContainer from "@/components/layout/PageContainer";
 import SEO from "@/components/shared/SEO";
 import { siteUrl } from "@/config/site";
+import AboutHero from "@/components/sections/about/AboutHero";
 import OurStory from "@/components/sections/about/OurStory";
 import MissionVision from "@/components/sections/about/MissionVision";
 import Values from "@/components/sections/about/Values";
@@ -16,6 +17,7 @@ export default function About() {
         url={siteUrl("/about")}
         keywords="about KWT, Kashmiri women tech community, our mission, our story"
       />
+      <AboutHero />
       <OurStory />
       <MissionVision />
       <Values />

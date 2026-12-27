@@ -10,7 +10,6 @@
  *   /about           -> dist/about/index.html
  *   /events          -> dist/events/index.html
  *   /get-involved    -> dist/get-involved/index.html
- *   /faq             -> dist/faq/index.html
  *   /privacy         -> dist/privacy/index.html
  *   /events/<slug>   -> dist/events/<slug>/index.html   (one per ALL_EVENTS entry)
  *   <no match>       -> dist/404.html                   (the <NotFound> component)
@@ -44,10 +43,10 @@ const template = await readFile(path.join(distDir, "index.html"), "utf8");
 
 /**
  * Static routes to prerender besides "/". Keep in sync with src/routes.tsx —
- * every declared <Route> with a fixed path EXCEPT those in EXCLUDED_ROUTES and
- * the wildcard "*". Dynamic /events/:slug is expanded from ALL_EVENTS below.
+ * every declared <Route> with a fixed path EXCEPT those in EXCLUDED_ROUTES, the
+ * /faq redirect (handled by vercel.json) and the wildcard "*". Dynamic /events/:slug is expanded from ALL_EVENTS below.
  */
-const STATIC_ROUTES = ["/about", "/events", "/get-involved", "/faq", "/privacy", "/meetup"];
+const STATIC_ROUTES = ["/about", "/events", "/get-involved", "/privacy", "/meetup"];
 
 /**
  * Routes that must NEVER receive a static file. /wall-of-gratitude is dev-only

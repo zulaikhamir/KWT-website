@@ -203,7 +203,7 @@ Then use any of the above methods on the preview server.
 5. `src/pages/Events.tsx` - Added SEO metadata
 6. `src/pages/EventDetail.tsx` - Added dynamic SEO metadata
 7. `src/pages/GetInvolved.tsx` - Added SEO metadata
-8. `src/pages/FAQ.tsx` - Added SEO metadata
+8. `src/pages/FAQ.tsx` - Added SEO metadata (page since merged into Get Involved; `/faq` redirects there)
 9. `src/pages/Privacy.tsx` - Added SEO metadata
 10. `src/pages/NotFound.tsx` - Added SEO metadata
 11. `src/components/sections/events/PastEventCard.tsx` - Fixed unused import

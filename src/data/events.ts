@@ -5,6 +5,7 @@ import researchPublicationImage from "@/assets/images/events/research-publicatio
 import aiCareerQaImage from "@/assets/images/events/ai-career-community-qa.webp";
 import professionalNetworkingImage from "@/assets/images/events/professional-communication-networking.webp";
 import resumeReviewImage from "@/assets/images/events/resume-review.webp";
+import meetupImage from "@/assets/meetup/hero-dal-winter.webp";
 
 export function isEventPast(dateISO: string): boolean {
   const today = new Date();
@@ -80,7 +81,7 @@ export const ALL_EVENTS: EventCardData[] = [
     dateShort: "AUG 09",
     dateISO: "2026-08-09",
     category: "Community Q&A",
-    title: "AI Career & Community Q&A",
+    title: "All About AI: What’s the Hype?",
     description:
       "An interactive Q&A on AI careers, getting started in tech, building proof of work, and finding internships and research opportunities.",
     format: "Virtual",
@@ -147,6 +148,23 @@ export const ALL_EVENTS: EventCardData[] = [
       },
     ],
     href: "https://tally.so/r/ja81gR",
+  },
+
+  {
+    // In-person meetup — full details live on /meetup (src/data/meetup.ts)
+    slug: "2027-01-23-kwt-meetup-kashmir",
+    dateShort: "JAN 23, 2027",
+    dateISO: "2027-01-23",
+    category: "In-Person Meetup",
+    title: "KWT Meetup — in person in Kashmir",
+    description:
+      "An in-person meetup for women in tech in Kashmir. Kahwa, short talks from women building in tech, a panel, networking, and noon chai with unhurried conversation.",
+    format: "In-Person",
+    location: "Kashmir · venue to be announced",
+    image: meetupImage,
+    note: "40–50 spots. Register on Luma to save yours.",
+    aboutLabel: "About this meetup",
+    href: "/meetup",
   },
 ];
 

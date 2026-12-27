@@ -1,17 +1,22 @@
 :root {
-  --font-heading: 'Geist Variable', sans-serif;
-  --font-body: 'Geist Variable', sans-serif;
-  --fw-heading: 700;
+  /* One family, everywhere. Hierarchy comes from size, weight and colour. */
+  --font-heading: 'Mona Sans Variable', -apple-system, 'Helvetica Neue', sans-serif;
+  --font-body: 'Mona Sans Variable', -apple-system, 'Helvetica Neue', sans-serif;
+  --fw-heading: 600;
   --fw-label: 500;
   --fw-body: 400;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  font-weight: var(--fw-heading);
-}
+/* Kept in a layer so component classes (.display, .heading …) always win
+   over these element defaults. */
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: var(--fw-heading);
+  }
 
-body, p, span {
-  font-family: var(--font-body);
-  font-weight: var(--fw-body);
+  body {
+    font-family: var(--font-body);
+    font-weight: var(--fw-body);
+  }
 }

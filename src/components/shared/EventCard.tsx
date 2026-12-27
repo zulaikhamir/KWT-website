@@ -138,7 +138,7 @@ export default function EventCard({
             className={cn(
               "absolute bottom-4 left-4 inline-flex items-center rounded-full",
               "border border-white/25 bg-white/15 px-2.5 py-1 backdrop-blur-md",
-              "text-[10px] font-semibold uppercase tracking-[0.14em] text-white",
+              "text-[0.875rem] font-medium text-white",
             )}
           >
             {event.category}
@@ -172,7 +172,7 @@ export default function EventCard({
           <span
             className={cn(
               "inline-flex items-center rounded-full border px-2.5 py-0.5",
-              "text-[10px] font-semibold tracking-[0.14em] uppercase",
+              "text-[0.875rem] font-medium",
               isPast
                 ? "border-hairline bg-[var(--color-background)] text-[var(--color-secondary)]"
                 : "border-[var(--color-accent)] bg-[var(--color-accent)]/60 text-[var(--color-primary)]",
@@ -227,7 +227,7 @@ export default function EventCard({
               "active:scale-[0.98] transition-all duration-150",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/30",
               "bg-[var(--color-primary)] text-white",
-              "hover:bg-[var(--color-primary)]/90",
+              "hover:bg-pink-deep",
               "hover:shadow-[0_8px_20px_-8px_rgba(27,42,82,0.45)]",
             )}
           >
@@ -243,7 +243,7 @@ export default function EventCard({
               "active:scale-[0.98] transition-all duration-150",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/30",
               "bg-[var(--color-primary)] text-white",
-              "hover:bg-[var(--color-primary)]/90",
+              "hover:bg-pink-deep",
               "hover:shadow-[0_8px_20px_-8px_rgba(27,42,82,0.45)]",
             )}
           >

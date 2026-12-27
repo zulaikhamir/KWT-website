@@ -16,9 +16,9 @@ import { MEETUP } from "@/data/meetup";
 const MeetupBody = lazy(() => import("@/components/meetup/MeetupBody"));
 
 const PATH = "/meetup";
-const TITLE = `${MEETUP.name} — Kashmir, 20 January 2027`;
+const TITLE = `${MEETUP.name} — Kashmir, 23 January 2027`;
 const DESCRIPTION =
-  "An in-person meetup for women in tech in Kashmir. Kahwa, speakers, a panel, and real conversations. 50–80 spots.";
+  `An in-person meetup for women in tech in Kashmir. Kahwa, speakers, a panel, and real conversations. ${MEETUP.capacity} spots.`;
 
 /** schema.org Event — lets search engines show the date and place. */
 const EVENT_JSON_LD = {

@@ -4,7 +4,7 @@
  */
 
 import heroDalWinter from "@/assets/meetup/hero-dal-winter.webp";
-// From public/techmeetup_asset: the houseboat, plus cut-outs (backgrounds removed) of the tea and fawns.
+// From archive/public/techmeetup_asset: the houseboat, plus cut-outs (backgrounds removed) of the tea and fawns.
 import kahwaGlass from "@/assets/meetup/kahwa-glass.webp";
 import noonChaiCup from "@/assets/meetup/noon-chai-cup.webp";
 import laptop from "@/assets/meetup/laptop.webp";
@@ -20,12 +20,16 @@ import teaPour from "@/assets/meetup/tea-pour.webp";
 
 export const MEETUP = {
   name: "KWT Meetup",
-  date: "2027-01-20",
-  dateLong: "Wednesday, 20 January 2027",
+  date: "2027-01-23",
+  dateLong: "Saturday, 23 January 2027",
+  dateShort: "23 Jan 2027",
+  dateDots: "23.01.27",
+  weekday: "Saturday",
+  dayOrdinal: "23rd",
   region: "Kashmir",
   /** Set to the venue name once confirmed; null shows "Venue to be announced". */
   venue: null as string | null,
-  capacity: "50–80",
+  capacity: "40–50",
 } as const;
 
 const CONTACT_EMAIL = "kashmiriwomenintech@gmail.com";
@@ -34,11 +38,11 @@ function mailto(subject: string): string {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 }
 
-/** Swap any of these for a Google Form / Tally / Luma link when one exists. */
+/** Registration is on Luma; speakers and sponsors apply through Tally. */
 export const MEETUP_LINKS = {
-  register: mailto("I'd like to join the KWT Meetup"),
-  speak: mailto("Speaking at the KWT Meetup"),
-  partner: mailto("Partnering with the KWT Meetup"),
+  register: "https://luma.com/qo4vsod4",
+  speak: "https://tally.so/r/5X2zAd",
+  sponsor: "https://tally.so/r/5X2a2b",
   volunteer: mailto("Volunteering at the KWT Meetup"),
   contact: `mailto:${CONTACT_EMAIL}`,
   contactEmail: CONTACT_EMAIL,
@@ -83,15 +87,15 @@ export const PLAN: PlanItem[] = [
 
 export const GET_INVOLVED = [
   { title: "Speak", line: "Share what you're building or learning.", href: MEETUP_LINKS.speak },
-  { title: "Partner or sponsor", line: "Help make the day happen — the venue, the chai, the details.", href: MEETUP_LINKS.partner },
+  { title: "Partner or sponsor", line: "Help make the day happen — the venue, the chai, the details.", href: MEETUP_LINKS.sponsor },
   { title: "Volunteer", line: "Lend a hand on the day.", href: MEETUP_LINKS.volunteer },
 ];
 
 export const MEETUP_FAQ = [
   { q: "Who can come?", a: "Women and girls in STEM from Kashmir or with roots here — students very much included. Partners and sponsors are welcome to reach out." },
   { q: "Where is it?", a: "In Kashmir. We'll share the venue with everyone who signs up as soon as it's confirmed." },
-  { q: "How do I get a spot?", a: "There are 50–80 spots. Request one and we'll confirm by email." },
-  { q: "Does it cost anything?", a: "We'll share details with your confirmation." },
+  { q: "How do I get a spot?", a: `There are ${MEETUP.capacity} spots. Register on Luma to save yours.` },
+  { q: "Does it cost anything?", a: "Not a thing. Just bring yourself. It's the people who show up that make the room warm." },
 ] as const;
 
 export interface MediaCredit {

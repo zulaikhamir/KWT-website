@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import footerLogo from "@/assets/images/logo-transparent.png";
+import { LogoFull, LogoMark } from "@/components/brand/Logo";
 
 const exploreLinks = [
   { label: "Home",           to: "/" },
@@ -30,13 +30,22 @@ const socials = [
 
 const TALLY_URL = "https://tally.so/r/81b72x";
 
+const LABEL = "text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-white/50";
+
+/** The logo, large and tone on tone, so the text stays clear over it. */
+function Watermark() {
+  return (
+    <LogoMark className="pointer-events-none absolute -bottom-[2vw] left-1/2 -z-10 w-[92vw] -translate-x-1/2 text-[#8ea6ff]/[0.05] lg:w-[min(80vw,78rem)]" />
+  );
+}
+
 function NewsletterForm() {
   return (
     <a
       href={TALLY_URL}
       target="_blank"
       rel="noreferrer noopener"
-      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium transition-colors duration-200 hover:border-white/60 hover:bg-white/5"
+      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium transition-colors duration-200 hover:border-pink-deep hover:bg-pink-deep"
     >
       Subscribe to our newsletter
     </a>
@@ -45,7 +54,8 @@ function NewsletterForm() {
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-deep text-white">
+    <footer className="relative isolate overflow-hidden bg-navy-deep text-white">
+      <Watermark />
       <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr]">
           {/* Brand column */}
@@ -55,19 +65,14 @@ export default function Footer() {
               aria-label="KWT home"
               className="inline-block rounded-sm transition-opacity duration-200 hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-navy-deep)]"
             >
-              <img
-                src={footerLogo}
-                alt="KWT — Kashmiri Women in Tech"
-                loading="lazy"
-                className="h-12 w-auto sm:h-14"
-              />
+              <LogoFull className="h-auto w-48 sm:w-54" />
             </Link>
             <p className="mt-6 text-[0.9375rem] leading-7 text-white/65">
               Connecting Kashmiri women in technology to learn, grow, share opportunities, and build together.
             </p>
             <Link
               to="/get-involved"
-              className="group mt-6 inline-flex items-center gap-1.5 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium text-white/75 transition-colors duration-200 hover:border-white/60 hover:bg-white/5 hover:text-white"
+              className="group mt-6 inline-flex items-center gap-1.5 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium text-white/75 transition-colors duration-200 hover:border-pink-deep hover:bg-pink-deep hover:text-white"
             >
               Join the community
               <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -76,7 +81,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <nav aria-label="Footer quick links">
-            <h2 className="eyebrow text-white/45">Quick Links</h2>
+            <h2 className={LABEL}>Quick Links</h2>
             <ul className="mt-6 space-y-3.5">
               {exploreLinks.map((link) => (
                 <li key={link.to}>
@@ -93,7 +98,7 @@ export default function Footer() {
 
           {/* Socials */}
           <div>
-            <h2 className="eyebrow text-white/45">Socials</h2>
+            <h2 className={LABEL}>Socials</h2>
             <ul className="mt-6 space-y-3.5">
               {socials.map((social) => (
                 <li key={social.label}>
@@ -104,7 +109,7 @@ export default function Footer() {
                     aria-label={`KWT on ${social.label}`}
                     className="group inline-flex items-center gap-3 text-[0.9375rem] text-white/70 transition-colors duration-200 hover:text-white"
                   >
-                    <span className="flex size-9 items-center justify-center rounded-full border border-white/15 transition-colors duration-200 group-hover:border-white/40 group-hover:bg-white/5">
+                    <span className="flex size-9 items-center justify-center rounded-full border border-white/15 transition-colors duration-200 group-hover:border-pink-deep group-hover:bg-pink-deep">
                       <svg
                         viewBox="0 0 24 24"
                         fill="currentColor"
@@ -125,7 +130,7 @@ export default function Footer() {
         {/* Newsletter — full-width row, own visual weight, not squeezed into the 3-col grid */}
         <div className="mt-16 flex flex-col gap-6 border-t border-white/10 pt-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="eyebrow text-white/45">Newsletter</h2>
+            <h2 className={LABEL}>Newsletter</h2>
             <p className="mt-3 max-w-sm text-[0.9375rem] leading-7 text-white/65">
               Event announcements, opportunities, and community updates. Occasionally.
             </p>
@@ -135,12 +140,11 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-white/50">
+          <p className="text-sm text-white/60">
             &copy; {new Date().getFullYear()} Kashmiri Women in Tech. All rights reserved.
           </p>
-          <p className="text-sm text-white/50">Srinagar, Jammu and Kashmir</p>
+          <p className="text-sm text-white/60">Srinagar, Jammu and Kashmir</p>
         </div>
-        
       </div>
     </footer>
   );

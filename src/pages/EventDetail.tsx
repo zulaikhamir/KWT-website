@@ -74,7 +74,7 @@ function DetailRow({
         <Icon size={15} strokeWidth={1.75} />
       </span>
       <div className="min-w-0">
-        <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-secondary)]/70">
+        <dt className="text-[0.875rem] font-medium text-[var(--color-secondary)]/70">
           {label}
         </dt>
         <dd className="mt-0.5 text-sm font-medium leading-6 text-[var(--color-primary)]">
@@ -134,9 +134,8 @@ function EventPeople({
                 rel="noreferrer noopener"
                 aria-label={`${person.name} on LinkedIn`}
                 className={cn(
-                  "ml-1 flex size-8 shrink-0 items-center justify-center rounded-full",
+                  "ml-1 flex size-8 shrink-0 items-center justify-center rounded-full hover:border-pink-deep hover:bg-pink-deep hover:text-white",
                   "border border-hairline text-[var(--color-secondary)]",
-                  "hover:border-[var(--color-primary)]/35 hover:text-[var(--color-primary)]",
                   "transition-colors duration-150",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/30",
                 )}
@@ -156,7 +155,7 @@ const CTA_PRIMARY = cn(
   "inline-flex w-full items-center justify-center gap-1.5 rounded-full",
   "bg-[var(--color-primary)] px-5 py-3",
   "text-sm font-medium text-white",
-  "hover:bg-[var(--color-primary)]/90",
+  "hover:bg-pink-deep",
   "hover:shadow-[0_8px_20px_-8px_rgba(27,42,82,0.45)]",
   "active:scale-[0.98] transition-all duration-200",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:ring-offset-2",
@@ -166,7 +165,7 @@ const CTA_GHOST = cn(
   "inline-flex w-full items-center justify-center gap-1.5 rounded-full",
   "border border-[var(--color-primary)]/20 px-5 py-3",
   "text-sm font-medium text-[var(--color-primary)]",
-  "hover:border-[var(--color-primary)]/45 hover:bg-[var(--color-primary)]/[0.04]",
+  "hover:border-pink-deep hover:bg-pink-deep hover:text-white",
   "active:scale-[0.98] transition-all duration-200",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/30 focus-visible:ring-offset-2",
 );
@@ -300,7 +299,7 @@ function ResourcesSection({
   const isMember = false;
 
   return (
-    <SectionWrapper id="session-resources" tone="surface" divided>
+    <SectionWrapper id="session-resources" tone="surface">
       <div className="max-w-2xl">
         <p className="eyebrow">Session materials</p>
 
@@ -318,7 +317,7 @@ function ResourcesSection({
                 "group mt-8 inline-flex items-center gap-1.5 rounded-full",
                 "bg-[var(--color-primary)] px-6 py-3",
                 "text-[0.9375rem] font-medium tracking-[-0.005em] text-white",
-                "hover:bg-[var(--color-primary)]/90",
+                "hover:bg-pink-deep",
                 "hover:shadow-[0_10px_28px_-10px_rgba(27,42,82,0.55)]",
                 "active:scale-[0.98] transition-all duration-200",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:ring-offset-2",
@@ -348,12 +347,12 @@ function ResourcesSection({
                 next.
               </p>
               <Link
-                to="/#membership-paths"
+                to="/get-involved#join"
                 className={cn(
                   "mt-6 inline-flex items-center gap-1.5 rounded-full",
                   "border border-[var(--color-primary)]/20 px-5 py-2.5",
                   "text-sm font-medium text-[var(--color-primary)]",
-                  "hover:border-[var(--color-primary)]/45 hover:bg-[var(--color-primary)]/[0.04]",
+                  "hover:border-pink-deep hover:bg-pink-deep hover:text-white",
                   "active:scale-[0.98] transition-all duration-200",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/30 focus-visible:ring-offset-2",
                 )}
@@ -386,7 +385,7 @@ function MoreEvents({ currentSlug }: { currentSlug: string }) {
   if (events.length === 0) return null;
 
   return (
-    <SectionWrapper id="more-events" divided>
+    <SectionWrapper id="more-events">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Keep exploring</p>
@@ -496,7 +495,7 @@ export default function EventDetail() {
           <span
             className={cn(
               "inline-flex items-center rounded-full border px-2.5 py-1",
-              "text-[10px] font-semibold tracking-[0.14em] uppercase",
+              "text-[0.875rem] font-medium",
               isPast
                 ? "border-hairline bg-[var(--color-background)] text-[var(--color-secondary)]"
                 : "border-[var(--color-accent)] bg-[var(--color-accent)]/60 text-[var(--color-primary)]",
@@ -507,7 +506,7 @@ export default function EventDetail() {
           <span
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1",
-              "text-[10px] font-semibold tracking-[0.14em] uppercase",
+              "text-[0.875rem] font-medium",
               isPast
                 ? "bg-[var(--color-secondary)]/10 text-[var(--color-secondary)]"
                 : "bg-[var(--color-primary)]/10 text-[var(--color-primary)]",

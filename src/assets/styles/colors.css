@@ -1,24 +1,44 @@
 :root {
-  /* KWT Brand Colors — single source of truth */
-  --color-primary:    #1B2A52;   /* headline text, pill text, primary UI */
-  --color-secondary:  #4A5568;   /* body/supporting text, labels */
-  --color-accent:     #EAE6FF;   /* lavender — tags, pills, small surface area only */
-  --color-accent-solid: #C4BAF5; /* deeper lavender — icon badge fills, needs real contrast */
-  --color-background: #F8F7FD;   /* page background — soft lavender/off-white base */
+  /* ─── KWT brand palette — white, blue, pink ─────────────────────────────────
+     White page. Navy is the brand ink, a brighter blue does the "tech" work
+     (links, cursors, grid lines), and pink is the warm accent — noon chai pink.
+     Light tints of each (sky, pink-soft) are the only coloured surfaces.
+  ────────────────────────────────────────────────────────────────────────── */
+  --color-primary:    #1B2A52;   /* brand navy — headings, primary UI */
+  --color-ink:        #131C38;   /* deeper navy — dark sections, footer */
+  --color-secondary:  #4F5872;   /* body / supporting text */
+  --color-muted-ink:  #8790A8;   /* captions, meta */
+
+  --color-blue:       #3B5BDB;   /* tech accent */
+  --color-sky:        #EEF3FF;   /* light blue surface */
+  --color-sky-deep:   #DCE5FF;
+
+  --color-pink:       #E4508A;   /* warm accent */
+  --color-pink-deep:  #C2366F;   /* pink text on white (AA) */
+  --color-pink-soft:  #FFE1EC;   /* light pink surface / highlighter */
+
+  /* Legacy names, mapped onto the new palette so nothing renders off-brand. */
+  --color-rose:       var(--color-pink);
+  --color-rose-deep:  var(--color-pink-deep);
+  --color-blush:      var(--color-pink-soft);
+
+  --color-accent:       #EEF3FF; /* tag / pill fill */
+  --color-accent-solid: #DCE5FF;
+  --color-lavender:     #EEF3FF;
+
+  --color-background: #FFFFFF;
 
   /* Background treatment palette */
-  --color-bg-base:    #F8F7FD;   /* same as --color-background; used as the solid fill */
-  --color-bg-dot:     rgba(80, 68, 140, 0.10); /* dotted texture dots — lavender, readable but not loud */
-  --color-bg-glow:    rgba(234, 230, 255, 0.55); /* decorative radial orb fill (accent at low opacity) */
-  --color-bg-surface: #F2F0FA;   /* slightly deeper tint for SectionWrapper surface tone */
-  --color-bg-dark:    #1B2A52;   /* unified dark section background — JoinCTA, page heroes */
-
+  --color-bg-base:    #FFFFFF;
+  --color-bg-surface: #F5F5F7;   /* neutral grey for alternating sections */
+  --color-bg-paper:   #FFFFFF;   /* cards */
+  --color-bg-dark:    #131C38;
 
   /* Footer semantic tokens */
-  --color-footer-bg:          #1B2A52;   /* same as primary — dark navy */
-  --color-footer-text:        rgb(255 255 255 / 0.55);
-  --color-footer-text-muted:  rgb(255 255 255 / 0.35);
+  --color-footer-bg:          #131C38;
+  --color-footer-text:        rgb(255 255 255 / 0.66);
+  --color-footer-text-muted:  rgb(255 255 255 / 0.42);
   --color-footer-border:      rgb(255 255 255 / 0.10);
-  --color-footer-icon-bg:     rgb(255 255 255 / 0.10);
-  --color-footer-icon-hover:  rgb(255 255 255 / 0.20);
+  --color-footer-icon-bg:     rgb(255 255 255 / 0.08);
+  --color-footer-icon-hover:  rgb(255 255 255 / 0.18);
 }
