@@ -5,6 +5,7 @@ import EventsHeader  from "@/components/sections/events/EventsHeader";
 import UpcomingEvents from "@/components/sections/events/UpcomingEvents";
 import PastEvents    from "@/components/sections/events/PastEvents";
 import EventGallery  from "@/components/sections/events/EventGallery";
+import HostOne       from "@/components/sections/events/HostOne";
 
 export default function Events() {
   return (
@@ -19,6 +20,7 @@ export default function Events() {
       <UpcomingEvents />
       <PastEvents />
       <EventGallery />
+      <HostOne />
     </PageContainer>
   );
 }

@@ -2,11 +2,7 @@ import PageContainer from "@/components/layout/PageContainer";
 import SEO from "@/components/shared/SEO";
 import { siteUrl } from "@/config/site";
 import Header from "@/components/sections/get-involved/Header";
-import MembershipPathsSection from "@/components/sections/shared/MembershipPathsSection";
-import Volunteer from "@/components/sections/get-involved/Volunteer";
-import PartnerWithUs from "@/components/sections/get-involved/PartnerWithUs";
-import SponsorKWT from "@/components/sections/get-involved/SponsorKWT";
-import WhatHappensNext from "@/components/sections/get-involved/Process";
+import Details from "@/components/sections/get-involved/Details";
 import FAQ from "@/components/sections/get-involved/FAQ";
 
 export default function GetInvolved() {
@@ -14,16 +10,12 @@ export default function GetInvolved() {
     <PageContainer>
       <SEO
         title="Get Involved"
-        description="Join KWT as a member, volunteer, partner, or sponsor. Help us empower Kashmiri women in technology through mentorship, networking, and career opportunities."
+        description="Join Kashmiri Women in Tech as a member, volunteer, partner, or sponsor, and find answers to common questions about membership and events."
         url={siteUrl("/get-involved")}
-        keywords="join KWT, become a member, volunteer opportunities, partnership, sponsorship, support women in tech"
+        keywords="join KWT, become a member, volunteer opportunities, partnership, sponsorship, support women in tech, KWT FAQ, membership questions"
       />
       <Header />
-      <MembershipPathsSection />
-      <Volunteer />
-      <PartnerWithUs />
-      <SponsorKWT />
-      <WhatHappensNext />
+      <Details />
       <FAQ />
     </PageContainer>
   );

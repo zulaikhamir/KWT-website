@@ -5,7 +5,6 @@
 import "./meetup.css";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
 import {
   motion,
   useReducedMotion,
@@ -26,12 +25,15 @@ import {
   RIBBON,
   WHO_FOR,
 } from "@/data/meetup";
-import kwtMarkLight from "@/assets/images/footer-logo.png";
-import kwtMarkDark from "@/assets/images/header-logo.png";
+import Navbar from "@/components/layout/Navbar";
 import SnowCanvas from "./SnowCanvas";
 import Ticket from "./Ticket";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Forms and registration open beside the site; email links stay as they are. */
+const linkTo = (href: string) =>
+  href.startsWith("http") ? { href, target: "_blank", rel: "noreferrer noopener" } : { href };
 
 // ─── Small pieces ────────────────────────────────────────────────────────────
 
@@ -69,7 +71,7 @@ function PrimaryButton({
   children: ReactNode;
 }) {
   return (
-    <a href={href} className="m-btn">
+    <a {...linkTo(href)} className="m-btn">
       {children}
       <span className="m-btn-arrow">
         <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
@@ -91,51 +93,6 @@ function Accent({
   );
 }
 
-// ─── Nav ─────────────────────────────────────────────────────────────────────
-
-function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500",
-        scrolled
-          ? "border-[var(--m-rule)] bg-white/90 text-[var(--m-ink)] backdrop-blur-xl"
-          : "border-transparent text-white",
-      )}
-    >
-      <nav
-        aria-label="Meetup"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8"
-      >
-        <Link
-          to="/"
-          aria-label="Kashmiri Women in Tech — home"
-          className="transition-opacity hover:opacity-80"
-        >
-          <img
-            src={scrolled ? kwtMarkDark : kwtMarkLight}
-            alt=""
-            className="h-5 w-auto"
-          />
-        </Link>
-        <a href={MEETUP_LINKS.register} className="m-link text-sm">
-          Save my spot
-          <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-        </a>
-      </nav>
-    </header>
-  );
-}
-
 // ─── Hero ────────────────────────────────────────────────────────────────────
 
 function Hero() {
@@ -152,6 +109,8 @@ function Hero() {
   return (
     <section
       aria-labelledby="meetup-title"
+      data-nav-over
+      data-nav-light
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[var(--m-ink)]"
     >
       <img
@@ -207,10 +166,10 @@ function Hero() {
                 Save my spot
               </PrimaryButton>
               <a
-                href={MEETUP_LINKS.partner}
+                {...linkTo(MEETUP_LINKS.sponsor)}
                 className="m-link text-[0.9375rem] text-white"
               >
-                Partner with us
+                Sponsor the meetup
               </a>
             </motion.div>
           </div>
@@ -230,7 +189,7 @@ function Hero() {
           className="mt-14 grid grid-cols-3 gap-4 border-t border-white/20 pt-5"
         >
           {[
-            ["When", "20 Jan 2027"],
+            ["When", MEETUP.dateShort],
             ["Where", MEETUP.venue ?? `${MEETUP.region} · venue TBA`],
             ["Spots", MEETUP.capacity],
           ].map(([k, v]) => (
@@ -633,7 +592,7 @@ function Speakers() {
           ))}
 
           <FadeUp as="li" delay={0.18}>
-            <a href={MEETUP_LINKS.speak} className="group flex h-full flex-col">
+            <a {...linkTo(MEETUP_LINKS.speak)} className="group flex h-full flex-col">
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[var(--m-rose)]">
                 <p className="absolute top-4 left-4 text-[clamp(1.375rem,2.2vw,1.875rem)] sm:top-6 sm:left-6 leading-[1.05] tracking-[-0.015em] text-white">
                   Could
@@ -713,7 +672,7 @@ function Involved() {
                 <li key={g.title} className="m-rule border-b">
                   <FadeUp delay={i * 0.06}>
                     <a
-                      href={g.href}
+                      {...linkTo(g.href)}
                       className="group flex items-center justify-between gap-6 py-6"
                     >
                       <div>
@@ -883,7 +842,7 @@ function Closing() {
         aria-hidden="true"
         className="m-outline-light pointer-events-none absolute top-16 left-1/2 -z-10 -translate-x-1/2 text-[28vw] leading-none font-medium tracking-[-0.03em] whitespace-nowrap select-none"
       >
-        20.01.27
+        {MEETUP.dateDots}
       </p>
 
       {/* one real chinar leaf, drifting */}
@@ -896,10 +855,10 @@ function Closing() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 pb-40 sm:pb-52 lg:grid-cols-[1fr_auto]">
         <FadeUp>
-          <p className="m-mono text-white/70">Wednesday · Kashmir</p>
+          <p className="m-mono text-white/70">{MEETUP.weekday} · {MEETUP.region}</p>
           <h2 id="closing-title" className="m-display mt-6 text-white">
             See you on{" "}
-            <Accent className="text-[var(--m-blush)]">the 20th.</Accent>
+            <Accent className="text-[var(--m-blush)]">the {MEETUP.dayOrdinal}.</Accent>
           </h2>
           <p className="mt-7 max-w-md text-lg leading-relaxed text-white/80">
             Come for the talks, stay for the noon chai, leave with people
@@ -910,10 +869,10 @@ function Closing() {
               Save my spot
             </PrimaryButton>
             <a
-              href={MEETUP_LINKS.partner}
+              {...linkTo(MEETUP_LINKS.sponsor)}
               className="m-link text-[0.9375rem] text-white"
             >
-              Partner with us
+              Sponsor the meetup
             </a>
           </div>
         </FadeUp>
@@ -958,8 +917,9 @@ function Closing() {
 
 export default function MeetupBody() {
   return (
-    <div className="meetup min-h-screen">
-      <Nav />
+    <>
+      <Navbar />
+      <div className="meetup -mt-(--nav-height) min-h-screen">
       <main>
         <Hero />
         <WhoItsFor />
@@ -970,6 +930,7 @@ export default function MeetupBody() {
         <Faq />
         <Closing />
       </main>
-    </div>
+      </div>
+    </>
   );
 }

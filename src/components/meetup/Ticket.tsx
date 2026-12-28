@@ -74,7 +74,7 @@ export default function Ticket({ className }: { className?: string }) {
 
             <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-dashed border-[var(--m-ink)]/25 pt-5">
               {[
-                ["Date", "20 Jan 2027"],
+                ["Date", MEETUP.dateShort],
                 ["Spots", MEETUP.capacity],
                 ["Where", MEETUP.region],
                 ["Venue", MEETUP.venue ?? "Coming soon"],

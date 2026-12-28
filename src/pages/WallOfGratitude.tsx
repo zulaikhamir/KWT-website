@@ -17,7 +17,6 @@ export default function WallOfGratitude() {
     <PageContainer>
       {/* Page Introduction */}
       <PageIntro
-        eyebrow="Wall of Gratitude"
         title="Thank you to everyone who helps build KWT."
         description="KWT would not be what it is without the time, care, knowledge, and generosity of every mentor, volunteer, speaker, sponsor, and contributor who helps our community grow."
       />

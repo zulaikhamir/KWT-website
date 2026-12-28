@@ -1,94 +1,115 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { GraduationCap, UsersThree, Ladder, HandHeart } from "@phosphor-icons/react";
-import { cn } from "@/lib/utils";
-import SectionWrapper from "@/components/shared/SectionWrapper";
-import SectionHeading from "@/components/shared/SectionHeading";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-const PILLARS = [
-  {
-    icon: GraduationCap,
-    label: "Learn",
-    desc: "Workshops, talks, resources, and ideas worth exploring.",
-  },
-  {
-    icon: UsersThree,
-    label: "Connect",
-    desc: "Meet Kashmiri women in tech across different fields and stages.",
-  },
-  {
-    icon: Ladder,
-    label: "Grow",
-    desc: "Find mentors, opportunities, and people who can help you move forward.",
-  },
-  {
-    icon: HandHeart,
-    label: "Give Back",
-    desc: "Share what you know and help the next woman find her way.",
-  },
+import { cn } from "@/lib/utils";
+import { useNearestRow } from "@/lib/useNearestRow";
+import { useScene } from "@/components/three/useScene";
+import type { TableScene } from "@/components/three/tableScene";
+
+import tableStill from "@/assets/home/table.webp";
+
+/** Four things on the table, in the order the scene lays them out. */
+const WAYS = [
+  { title: "Learn", body: "Workshops, talks, resources, and ideas worth exploring.", cta: "Explore our events", href: "/events" },
+  { title: "Connect", body: "Talk to Kashmiri students, engineers, researchers, and founders. Someone here has been where you are.", cta: "Get to know us", href: "/about" },
+  { title: "Grow", body: "Find mentors, opportunities, and people who can help you move forward, whatever stage you’re at.", cta: "See how membership works", href: "/get-involved#faq" },
+  { title: "Give back", body: "Share what you know, and help the next woman find her way.", cta: "Find your way to help", href: "/get-involved" },
 ] as const;
 
-type PillarCardProps = (typeof PILLARS)[number] & { className?: string };
+const loadTable = async () => {
+  const [{ createTableScene }, assets] = await Promise.all([
+    import("@/components/three/tableScene"),
+    import("@/components/three/tableAssets").then((m) => m.loadTableAssets()),
+  ]);
+  return (el: HTMLCanvasElement) => createTableScene(el, assets);
+};
 
-function PillarCard({ icon: Icon, label, desc, className }: PillarCardProps) {
+function Way({ way }: { way: (typeof WAYS)[number] }) {
   return (
-    <li className={cn("surface-card surface-card-interactive flex flex-col p-7", className)}>
-      <span
-        className="inline-flex size-11 items-center justify-center rounded-xl bg-[var(--color-accent)]"
-        aria-hidden="true"
-      >
-        <Icon className="size-[1.3rem] text-[var(--color-primary)]" weight="duotone" />
-      </span>
-      <h3 className="subheading mt-6">{label}</h3>
-      <p className="mt-3 text-[0.9375rem] leading-7 text-[var(--color-secondary)]">{desc}</p>
-    </li>
+    <>
+      <h3 className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{way.title}</h3>
+      <p className="mt-4 max-w-[26rem] text-[1.125rem] leading-relaxed text-[var(--color-primary)]/85 sm:text-[1.25rem]">{way.body}</p>
+      <Link to={way.href} className="group mt-7 inline-flex items-center gap-4 rounded-full pr-3 text-[1.125rem] font-semibold tracking-[-0.015em] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-pink sm:text-[1.1875rem]">
+        {/* The arrow leaves on one side and arrives from the other. */}
+        <span aria-hidden="true" className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--color-primary)] text-white transition-colors duration-500 group-hover:bg-pink-deep group-focus-visible:bg-pink-deep">
+          <ArrowRight className="size-5 transition-transform duration-500 ease-[var(--ease-silk)] group-hover:translate-x-9 group-focus-visible:translate-x-9" />
+          <ArrowRight className="absolute size-5 -translate-x-9 transition-transform duration-500 ease-[var(--ease-silk)] group-hover:translate-x-0 group-focus-visible:translate-x-0" />
+        </span>
+        <span className="bg-linear-to-r from-current to-current bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-1 transition-[background-size] duration-500 ease-[var(--ease-silk)] group-hover:bg-[length:100%_2px] group-focus-visible:bg-[length:100%_2px]">
+          {way.cta}
+        </span>
+      </Link>
+    </>
   );
 }
 
-// ─── About KWT ────────────────────────────────────────────────────────────────
+/** What KWT is, in four objects. Each one opens onto a different page. */
 export default function AboutKWT() {
-  const ref = useScrollReveal<HTMLDivElement>();
+  const reduce = useReducedMotion();
+  const [failed, setFailed] = useState(false);
+  return (
+    <section id="about-kwt" aria-labelledby="about-heading" className="bg-white text-[var(--color-primary)]">
+      {reduce || failed ? <StillTable /> : <LiveTable onFail={() => setFailed(true)} />}
+    </section>
+  );
+}
+
+function StillTable() {
+  return (
+    <div className="mx-auto max-w-6xl px-6 py-24 lg:px-8">
+      <h2 id="about-heading" className="heading max-w-[12ch]">What we do for each other.</h2>
+      <img src={tableStill} alt="A round, carved Kashmiri walnut table with a laptop open on the KWT home page, resting on two clothbound tech books, an engraved silver samovar with noon chai, and a kangri" loading="lazy" className="mx-auto mt-6 w-full max-w-4xl" />
+      <ul className="mt-10 grid gap-x-16 gap-y-14 sm:grid-cols-2">
+        {WAYS.map((w) => <li key={w.title}><Way way={w} /></li>)}
+      </ul>
+    </div>
+  );
+}
+
+function LiveTable({ onFail }: { onFail: () => void }) {
+  const holder = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  // The row nearest the reading line decides which object comes round.
+  const active = useNearestRow(list, () => (window.innerWidth >= 1024 ? 0.52 : 0.74));
+  const [ready, setReady] = useState(false);
+  const scene = useScene<TableScene>(holder, canvas, loadTable, {
+    onReady: (s) => { s.setItem(active); setReady(true); },
+    onFail,
+  });
+
+  useEffect(() => { scene.current?.setItem(active); }, [active, scene]);
 
   return (
-    <SectionWrapper tone="surface" divided>
-      <div ref={ref}>
-        <SectionHeading
-          eyebrow="About KWT"
-          title="Built by Kashmiri women, for Kashmiri women in tech."
-
-          description="We are students, engineers, researchers, founders, and professionals at different stages of our journeys.
-          KWT is a place to learn from each other, share opportunities, ask questions, and build together."
-          className="mb-12 kwt-reveal"
-        />
-
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((p, i) => (
-            <PillarCard
-              key={p.label}
-              {...p}
-              className={cn("kwt-reveal", `kwt-stagger-${(i + 1) as 1 | 2 | 3 | 4}`)}
-            />
-          ))}
-        </ul>
-
-        <div className="mt-10 kwt-reveal kwt-stagger-4">
-          <Link
-            to="/about"
-            className={cn(
-              "inline-flex items-center gap-2",
-              "text-[0.9375rem] font-medium tracking-[-0.005em] text-[var(--color-primary)]",
-              "border-b border-[var(--color-primary)]/30 pb-px",
-              "hover:border-[var(--color-primary)]",
-              "transition-colors duration-150",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/30",
-            )}
-          >
-            Learn more about KWT
-            <ArrowRight size={14} strokeWidth={2.2} aria-hidden="true" />
-          </Link>
-        </div>
+    <div
+      ref={holder}
+      onPointerMove={(e) => {
+        if (e.pointerType === "mouse") scene.current?.setPointer((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2);
+      }}
+      className="lg:grid"
+    >
+      <div className="mx-auto w-full max-w-6xl px-6 pt-20 lg:pointer-events-none lg:relative lg:z-10 lg:col-start-1 lg:row-start-1 lg:px-8 lg:pt-32">
+        <h2 id="about-heading" className="heading max-w-[11ch]">What we do for each other.</h2>
       </div>
-    </SectionWrapper>
+
+      <div className="sticky top-0 z-10 h-[calc(46svh+var(--nav-height))] bg-white pt-(--nav-height) after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-10 after:bg-linear-to-b after:from-white after:to-white/0 lg:pt-0 lg:after:hidden lg:z-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-svh lg:self-start">
+        <canvas
+          ref={canvas}
+          role="img"
+          aria-label="A round walnut table that turns as you scroll, with a laptop on two tech books, an engraved silver samovar with noon chai, a young chinar in a white pot, and a kangri"
+          className={cn("size-full transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")}
+        />
+      </div>
+
+      <ul ref={list} className="mx-auto w-full max-w-6xl px-6 pb-10 lg:pointer-events-none lg:relative lg:z-10 lg:col-start-1 lg:row-start-2 lg:px-8 lg:pb-[14svh]">
+        {WAYS.map((w, i) => (
+          <li key={w.title} className="flex min-h-[44svh] items-center lg:min-h-[64svh]">
+            <div className={cn("transition-opacity duration-500 focus-within:opacity-100 lg:pointer-events-auto lg:max-w-[27rem]", i !== active && "lg:opacity-35")}><Way way={w} /></div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

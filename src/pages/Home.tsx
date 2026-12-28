@@ -1,12 +1,12 @@
 import PageContainer from "@/components/layout/PageContainer";
 import SEO from "@/components/shared/SEO";
 import { siteUrl } from "@/config/site";
-import Hero          from "@/components/sections/home/Hero";
-import Announcements from "@/components/sections/home/Announcements";
+import LakeStory     from "@/components/sections/home/LakeStory";
+import Talim         from "@/components/sections/home/Talim";
 import AboutKWT      from "@/components/sections/home/AboutKWT";
-import Impact      from "@/components/sections/home/Impact";
-import GetInvolved from "@/components/sections/home/GetInvolved";
-import JoinCTA     from "@/components/sections/home/JoinCTA";
+import MeetupFeature from "@/components/sections/home/MeetupFeature";
+import WhereWeAre    from "@/components/sections/home/WhereWeAre";
+import Seasons       from "@/components/sections/home/Seasons";
 
 export default function Home() {
   return (
@@ -17,12 +17,12 @@ export default function Home() {
         url={siteUrl("/")}
         keywords="Kashmir women tech community, women in tech Kashmir, tech mentorship"
       />
-      <Hero />
-      <Announcements />
+      <LakeStory />
+      <Talim />
       <AboutKWT />
-      <Impact />
-      <GetInvolved />
-      <JoinCTA />
+      <MeetupFeature />
+      <WhereWeAre />
+      <Seasons />
     </PageContainer>
   );
 }

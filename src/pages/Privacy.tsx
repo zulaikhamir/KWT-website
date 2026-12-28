@@ -124,10 +124,6 @@ You may request to stop receiving KWT communications at any time by contacting u
 
 We will process such requests within a reasonable timeframe.
           </p>
-          {/* <p>
-            You may request to stop receiving such communications at any time by using the
-            available unsubscribe mechanism or by contacting us.
-          </p> */}
 
           <h2>5. How We Share Information</h2>
           <p>We do not intend to sell or rent your personal information.</p>
@@ -238,6 +234,15 @@ We will process such requests within a reasonable timeframe.
           <p>
             We will do our best to respond to your request within a reasonable
             timeframe and in accordance with applicable law.
+          </p>
+
+          {/* Required by the licence of the MacBook on the home page. Keep it for as long as the model is used. */}
+          <h2>Credits</h2>
+          <p>
+            Laptop on the home page:{" "}
+            <a href="https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4" target="_blank" rel="noreferrer noopener">3D model</a>
+            {" "}by jackbaeten, adapted under{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">CC BY 4.0</a>.
           </p>
 
         </div>

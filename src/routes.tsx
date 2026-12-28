@@ -1,12 +1,11 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 
 import Home        from "./pages/Home";
 import About       from "./pages/About";
 import Events      from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import GetInvolved from "./pages/GetInvolved";
-import FAQ         from "./pages/FAQ";
 import Privacy     from "./pages/Privacy";
 import Meetup      from "./pages/Meetup";
 import NotFound    from "./pages/NotFound";
@@ -36,7 +35,8 @@ export default function AppRoutes() {
       <Route path="/events"        element={<Events />}      />
       <Route path="/events/:slug"  element={<EventDetail />} />
       <Route path="/get-involved"  element={<GetInvolved />} />
-      <Route path="/faq"           element={<FAQ />}         />
+      {/* The FAQ now lives on Get Involved. vercel.json redirects /faq the same way. */}
+      <Route path="/faq"           element={<Navigate to="/get-involved#faq" replace />} />
       <Route path="/privacy"       element={<Privacy />}     />
       <Route path="/meetup"        element={<Meetup />}      />
       {import.meta.env.DEV && WallOfGratitude && (

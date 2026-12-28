@@ -38,7 +38,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
     dateISO: "2026-12-13",
     tag: "Event",
     title: "KWT Meetup — in person in Kashmir",
-    body: "20 January 2027. Kahwa, speakers and real conversations. 50–80 spots.",
+    body: "23 January 2027. Kahwa, speakers and real conversations. 40–50 spots.",
     cta: {
       label: "Save my spot",
       href: "/meetup",
@@ -48,6 +48,8 @@ export const ANNOUNCEMENTS: Announcement[] = [
   {
     id: "resume-review-registration-open",
     dateISO: "2026-08-25",
+    // Registration for this session has closed — hidden, kept for the record.
+    published: false,
     tag: "Event",
     title: "Resume Review with KWT",
     body: "Registration is open for our resume review session on 20 September at 6:00 PM IST.",

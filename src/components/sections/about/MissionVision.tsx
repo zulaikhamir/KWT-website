@@ -1,45 +1,33 @@
-import SectionWrapper from "@/components/shared/SectionWrapper";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-const statements = [
-  {
-    index: "01",
-    title: "Our mission",
-    body: "To bring Kashmiri women in technology together to learn, share opportunities, build connections, and help each other move forward.",
-  },
-  {
-    index: "02",
-    title: "Our vision",
-    body: "A world where Kashmiri women in tech are connected, visible, and building what comes next.",
-  },
-];
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
+import { Reveal } from "@/components/brand/motion";
+import night from "@/assets/lake/night.webp";
+
+/** Mission and vision over the lake at night, where the home page story ends. */
 export default function MissionVision() {
-  const ref = useScrollReveal<HTMLDivElement>();
-
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-6%", "6%"]);
   return (
-    <SectionWrapper id="mission-vision" tone="surface" divided>
-      <div ref={ref} className="grid gap-x-16 gap-y-10 lg:grid-cols-[0.8fr_1.2fr]">
-        {/* Left column flows with the section; only the inner block is sticky,
-            so the heading rides the page scroll, holds below the navbar while
-            the statements scroll past, then leaves with the section. */}
-        <div>
-          <div className="kwt-reveal lg:sticky lg:top-32">
-            <h2 className="heading">Mission &amp; vision</h2>
-          </div>
-        </div>
-
-        <div className="divide-y divide-hairline border-y border-hairline kwt-reveal kwt-stagger-2">
-          {statements.map((statement) => (
-            <article key={statement.title} className="grid gap-4 py-10 sm:grid-cols-[auto_1fr] sm:gap-10">
-              <span className="eyebrow pt-1.5">{statement.index}</span>
-              <div>
-                <h3 className="subheading text-2xl">{statement.title}</h3>
-                <p className="body-copy mt-4 text-[1.0625rem]">{statement.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+    <section ref={ref} id="mission-vision" aria-label="Mission and vision" data-nav-over data-nav-light className="relative isolate overflow-hidden bg-ink text-white">
+      <motion.img src={night} alt="" loading="lazy" style={{ y, scale: 1.14 }} className="absolute inset-0 -z-20 size-full object-cover object-bottom" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-[#0b1230]/90 via-[#0b1230]/70 via-55% to-[#0b1230]/5" />
+      <div className="mx-auto max-w-6xl px-6 pt-24 pb-[46svh] sm:pt-36 lg:px-8">
+        <Reveal>
+          <h2 className="text-[1.125rem] font-medium text-[#f4b9c8]">Our mission</h2>
+          <p className="mt-5 max-w-[25ch] text-balance text-[clamp(2rem,4.5vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.038em]">
+            To bring Kashmiri women in technology together to learn, share opportunities, and help each other move forward.
+          </p>
+        </Reveal>
+        <Reveal delay={0.1} className="mt-16 lg:ml-auto lg:w-[26rem]">
+          <h2 className="text-[1.125rem] font-medium text-[#f4b9c8]">Our vision</h2>
+          <p className="mt-4 text-[clamp(1.375rem,2vw,1.625rem)] font-medium leading-[1.3] tracking-[-0.022em]">
+            A world where Kashmiri women in tech are connected, visible, and building what comes next.
+          </p>
+        </Reveal>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

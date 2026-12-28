@@ -32,7 +32,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm font-medium tracking-[-0.005em] text-white transition-all duration-200 hover:bg-[var(--color-primary)]/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:ring-offset-2"
+            className="rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm font-medium tracking-[-0.005em] text-white transition-all duration-200 hover:bg-pink-deep active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:ring-offset-2"
           >
             Reload page
           </button>

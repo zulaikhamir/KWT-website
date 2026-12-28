@@ -104,3 +104,6 @@ vite.config.ts.timestamp-*
 
 # Claude Code
 CLAUDE.md
+
+# Licensed for personal use only, so it can't be shared in a public repo
+archive/fonts/
