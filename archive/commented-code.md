@@ -30,17 +30,7 @@ In `navLinks`. The page itself is still in `src/` and only opens while developin
 In `TEAM`. Photos are in `archive/src/assets/team/`.
 
 ```ts
-import imgHazika    from "@/assets/team/Hazika-comm-op.webp";
 import imgHadiya    from "@/assets/team/Hadiya-website.webp";
-  {
-    name: "Hazika Shafi",
-    role: "Community Operations",
-    bio: [
-      "Supports KWT’s community operations, coordination, documentation, and day-to-day organization.",
-    ],
-    image: imgHazika,
-    linkedinUrl: "https://linkedin.com/in/hazika-shafi-170892321/",
-  },
   {
     name: "Tuhoor Fatima",
     role: "Social Media",
@@ -68,6 +58,16 @@ import imgHadiya    from "@/assets/team/Hadiya-website.webp";
     linkedinUrl: "https://www.linkedin.com/in/sheikh-faiza-585279296",
   }
 ```
+
+## Team descriptions: `src/data/team.ts`
+
+The About page now shows only name, title and LinkedIn. `bio` is no longer a field in `TEAM`,
+so leave it out if you bring back one of the profiles above.
+
+- **Zulaikha Ashiq:** Founded KWT to connect Kashmiri women across technology, research, and STEM.
+- **Uzma Hamid:** Helps shape KWT’s direction through ideas, collaboration, and key technical and community decisions.
+- **Saatiya Shabeer:** Focuses on member experience, community engagement, and creating meaningful experiences for KWT members.
+- **Hazika Shafi:** Supports KWT’s community operations, coordination, documentation, and day-to-day organization.
 
 ## Older unsubscribe wording: `src/pages/Privacy.tsx`
 
